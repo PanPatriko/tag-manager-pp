@@ -216,6 +216,7 @@ Add new strings and use `i18nModel.t('key')` to retrieve translations.
 - [ ] React component migration
 - [ ] Unit tests
 - [ ] Intergration with local LLM, automatic file recognition and tagging
+- [X] Editable file description field
 
 ## Contributing
 

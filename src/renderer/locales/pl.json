@@ -1,5 +1,7 @@
 {
-    "alert.changeFileNameErr": "Bład podczas zmiany nazwy pliku:\n",
+    "alert.changeFileNameErr": "Błąd podczas zmiany nazwy pliku:\n",
+    "alert.changeFileDescErr": "Błąd podczasy zmiany opisu:\n",
+    "alert.changeFileDescSuccess": "Pomyślnie zmieniono opis pliku",
     "alert.dirReadErr": "Błąd odczytu katalogu. Upewnij się że katalog istnieje.",
     "alert.duplicateLocPath": "Lokalizacja o podanej ścieżce już istnieje",
     "alert.emptyLocName": "Nazwa lokalizacji nie może być pusta",
@@ -58,6 +60,7 @@
     "fileInfo": "Informacje o pliku",
     "fileInfo.creationDate": "Data utworzenia",
     "fileInfo.deleted": "Nie można znaleźć pliku. Prawdopodobnie został usunięty lub ma inną nazwę",
+    "fileInfo.desc": "Opis",
     "fileInfo.formatErr": "Podgląd niedostępny",
     "fileInfo.id": "ID",
     "fileInfo.name": "Nazwa",

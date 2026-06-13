@@ -102,6 +102,7 @@ export const contextMenuController = {
                 filesView.setContainerSelected(fileContainer, true);
                 const path = fileContainer.dataset.path
                 const file = filesModel.getFileByPath(path);
+                const id = file.id;
 
                 filesModel.selectFileByPath(path);
 

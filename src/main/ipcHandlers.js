@@ -5,7 +5,7 @@ const fs = require('fs');
 const { getDirectoryHierarchy, getDirectoryParent, locateMissingFiles, getFilesInPath, enrichFileWithMetadata } = require('./utils/files.js');
 const { generateOrGetThumbnail, clearThumbnailCache } = require('./utils/thumbnail.js');
 const { getTags, getTagById, createTag, updateTag, deleteTag } = require('./db/tags.js');
-const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFile, deleteFile } = require('./db/files.js');
+const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile } = require('./db/files.js');
 const { getFileTags, addFileTag, deleteFileTag } = require('./db/filetags.js');
 const { getLocations, createLocation, updateLocation, deleteLocation } = require('./db/locations.js');
 
@@ -59,18 +59,22 @@ ipcMain.handle('dbfiles:delete-file', async (event, fileId) => {
   return await deleteFile(fileId);
 });
 
-ipcMain.handle('dbfiles:update-file', async (event, fileId, newFileName, oldFilePath) => {
+ipcMain.handle('dbfiles:update-file-name', async (event, fileId, newFileName, oldFilePath) => {
   const newFilePath = path.join(path.dirname(oldFilePath), newFileName);
   try {
     await fs.promises.rename(oldFilePath, newFilePath);
     if (fileId != null) {
-      await updateFile({ name: newFileName, path: newFilePath, id: fileId })
+      await updateFileName({ name: newFileName, path: newFilePath, id: fileId })
     }
     return { success: true, newFilePath };
   } catch (error) {
     console.error('Error updating file name:', error);
     return { success: false, error: error.message };
   }
+});
+
+ipcMain.handle('dbfiles:update-file-desc', async (event, fileId, fileDesc) => {
+  return await updateFileDesc({ id: fileId, desc: fileDesc });
 });
 
 // ipcMain.handle for filetags.js

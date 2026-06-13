@@ -36,17 +36,20 @@
     gap: 8px;
 }
 
-#fileinfo-container input {
+#fileinfo-container input,
+#fileinfo-container textarea {
     width: 100%;
     height: 36px;
     padding: 6px 10px;
     box-sizing: border-box;
     outline: none;
     transition: box-shadow 120ms ease, border-color 120ms ease;
+    resize: vertical;
 }
 
 /* Save button */
-#file-name-save {
+#file-name-save,
+#file-desc-save {
     height: 36px;
     width: 36px;
     border-radius: 6px;

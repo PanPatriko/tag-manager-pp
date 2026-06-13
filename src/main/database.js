@@ -30,6 +30,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
                         fingerprint TEXT,
                         path    TEXT,
                         name    TEXT NOT NULL,
+                        description    TEXT,
                         size    INTEGER,
                         last_modified INTEGER,
                         created_at INTEGER,
@@ -51,7 +52,14 @@ const db = new sqlite3.Database(dbPath, (err) => {
                 )`);
 
                 console.log("Tables created");
-            }
+            } else { 
+                db.run('SELECT description FROM files LIMIT 1', (err) => {
+                    if (err && err.message.includes('no such column: description')) {
+                        db.run(`ALTER TABLE files ADD COLUMN description TEXT`);
+                        console.log('Description column added to files table');
+                    }
+                }); 
+            } 
         });
     }
 });

@@ -49,12 +49,14 @@ input {
     transition: 0.5s;
 }
 
-body.light-theme input {
+body.light-theme input,
+body.light-theme textarea {
     background: linear-gradient(135deg, #dadada, #b9cee2);
     color: var(--light-text);
 }
 
-body.dark-theme input {
+body.dark-theme input,
+body.dark-theme textarea {
     background: linear-gradient(135deg, #0f0f0f, #4d3e32);
     color: var(--dark-text);
 }

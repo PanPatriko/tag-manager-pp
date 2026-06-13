@@ -28,6 +28,10 @@ export const  filePreviewController = {
             handleFileNameSave();
         });
 
+        filePreviewView.onFileDescSaveClick(() => {
+            handleFileDescSave();
+        });
+
         filePreviewView.onFileNameInput(() => {
             if (!fileExists) return;
             if (filePreviewView.getFileNameValue().trim() 
@@ -230,7 +234,7 @@ async function handleFileNameSave() {
         await new Promise(resolve => setTimeout(resolve, 50));
 
         // choose API once
-        const result = await window.api.updateFile(fileId, newFileName, oldFilePath)
+        const result = await window.api.updateFileName(fileId, newFileName, oldFilePath)
 
         if (!result || !result.success) {
             const errMsg = result?.error ?? 'Unknown';
@@ -265,3 +269,25 @@ async function handleFileNameSave() {
         showPopup(i18nModel.t('alert.changeFileNameErr') + err, 'error');
     }
 }
+
+async function handleFileDescSave() {
+    const current = filesModel.currentPreviewFile;
+    if (!current) return;
+
+    const fileId = current.id;
+    const fileEntry = filesModel.getFileByPath(current.path);
+    const newFileDesc = filePreviewView.getFileDescValue();
+
+    fileEntry.description = newFileDesc;
+
+    if (fileId) {
+        try {
+            await window.api.updateFileDesc(fileId, newFileDesc);
+        } catch (err) {
+            showPopup(i18nModel.t('alert.changeFileDescErr') + err, 'error');
+        }
+    }
+    
+    showPopup(i18nModel.t('alert.changeFileDescSuccess'), 'success');
+}
+

@@ -101,8 +101,8 @@ async function findMissingFiles(missingFingerprints) {
 async function addFile(file) {
     return new Promise((resolve, reject) => {
         db.run(
-            'INSERT INTO files (name, path, fingerprint, size, last_modified, created_at, is_directory) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [file.name, file.path, file.fingerprint, file.size, file.last_modified, file.created_at, file.isDirectory ? 1 : 0],
+            'INSERT INTO files (name, path, fingerprint, description, size, last_modified, created_at, is_directory) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [file.name, file.path, file.fingerprint, file.description, file.size, file.last_modified, file.created_at, file.isDirectory ? 1 : 0],
             function (err) {
                 if (err) {
                     reject(err);
@@ -114,12 +114,29 @@ async function addFile(file) {
     });
 }
 
-async function updateFile(fileData) {
+async function updateFileName(fileData) {
     const { name, path, id} = fileData;
     return new Promise((resolve, reject) => {
         db.run(
             'UPDATE files SET name = ?, path = ? WHERE id = ?',
             [name, path, id],
+            function (err) {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve();
+                }
+            }
+        );
+    });
+}
+
+async function updateFileDesc(fileData) {
+    const { id, desc } = fileData;
+    return new Promise((resolve, reject) => {
+        db.run(
+            'UPDATE files SET description = ? WHERE id = ?',
+            [desc, id],
             function (err) {
                 if (err) {
                     reject(err);
@@ -230,4 +247,4 @@ async function searchFiles(andTags, orTags, notTags) {
     }
 }
 
-module.exports = { getFiles, getAllFilesInDirectory, getFileById, getFileByPath, getFileByFingerprint, findMissingFiles, searchFiles, addFile, updateFile, deleteFile}
+module.exports = { getFiles, getAllFilesInDirectory, getFileById, getFileByPath, getFileByFingerprint, findMissingFiles, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile}

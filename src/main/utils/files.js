@@ -3,7 +3,7 @@ const fs = require('fs')
 const fsp = require('fs').promises;
 const path = require('path');
 
-const { findMissingFiles, getFileByFingerprint, updateFile, getFileByPath } = require('../db/files.js');
+const { findMissingFiles, getFileByFingerprint, updateFileName, getFileByPath } = require('../db/files.js');
 
 const SCAN_CONCURRENCY = 4;
 
@@ -198,7 +198,7 @@ async function processFile(filePath, indexes) {
         if (candidates.length === 1) {
             const file = candidates[0];
 
-            await updateFile({
+            await updateFileName({
                 id: file.id,
                 name: path.basename(filePath),
                 path: filePath
@@ -218,7 +218,7 @@ async function processFile(filePath, indexes) {
             const match = candidates.find(c => c.fingerprint === fingerprint);
 
             if (match) {
-                await updateFile({
+                await updateFileName({
                     id: match.id,
                     name: path.basename(filePath),
                     path: filePath
@@ -262,6 +262,7 @@ async function getFilesInPath(directoryPath) {
                     fingerprint: null,
                     created_at: null,
                     last_modified: null,
+                    description: null,
                 };
             });
     } catch (error) {
@@ -307,6 +308,7 @@ async function enrichFileWithMetadata(file, pathIndex) {
                 fingerprint: dbFile.fingerprint,
                 created_at: birthtimeMs,
                 last_modified: mtimeMs,
+                description: dbFile.description
             };
         }
 
@@ -323,6 +325,7 @@ async function enrichFileWithMetadata(file, pathIndex) {
                 fingerprint,
                 created_at: birthtimeMs,
                 last_modified: mtimeMs,
+                description: dbFile.description
             };
         }
         
@@ -335,6 +338,7 @@ async function enrichFileWithMetadata(file, pathIndex) {
             fingerprint,
             created_at: birthtimeMs,
             last_modified: mtimeMs,
+            description: null
         };
 
     } catch (err) {
@@ -349,7 +353,8 @@ async function enrichFileWithMetadata(file, pathIndex) {
             size: null,
             fingerprint: null,
             created_at: null,
-            last_modified: null
+            last_modified: null,
+            description: null
         };
     }
 }

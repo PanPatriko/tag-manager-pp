@@ -16,7 +16,8 @@ contextBridge.exposeInMainWorld('api', {
     getAllFilesInDirectory: (directoryPath) => ipcRenderer.invoke('dbfiles:get-all-files-in-directory', directoryPath),
     addFile: (file) => ipcRenderer.invoke('dbfiles:add-file', file),
     searchFiles: (andTags, orTags, notTags) => ipcRenderer.invoke('dbfiles:search-files', andTags, orTags, notTags),
-    updateFile: (fileId, newFileName, oldFilePath) => ipcRenderer.invoke('dbfiles:update-file', fileId, newFileName, oldFilePath),
+    updateFileName: (fileId, newFileName, oldFilePath) => ipcRenderer.invoke('dbfiles:update-file-name', fileId, newFileName, oldFilePath),
+    updateFileDesc: (fileId, fileDesc) => ipcRenderer.invoke('dbfiles:update-file-desc', fileId, fileDesc),
     deleteFileById: (id) => ipcRenderer.invoke('dbfiles:delete-file', id),
 
     // filetags.js

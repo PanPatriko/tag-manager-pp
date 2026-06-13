@@ -1,5 +1,7 @@
 {
     "alert.changeFileNameErr": "Error updating file name:\n",
+    "alert.changeFileDescErr": "Error updating file description:\n",
+    "alert.changeFileDescSuccess": "Successfully updated file description",
     "alert.dirReadErr": "Directory read error. Make sure the directory exists",
     "alert.duplicateLocPath": "Location with this path already exists",
     "alert.emptyLocName": "Location name cannot be empty",
@@ -58,6 +60,7 @@
     "fileInfo": "File info",
     "fileInfo.creationDate": "Creation date",
     "fileInfo.deleted": "Cannot find file. Looks like it was deleted or renamed",
+    "fileInfo.desc": "Description",
     "fileInfo.formatErr": "No preview for this file",
     "fileInfo.id": "ID",
     "fileInfo.name": "Name",

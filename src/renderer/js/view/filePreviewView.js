@@ -7,11 +7,13 @@ export const filePreviewView = {
 
     fileNameInput: null,
     fileNameSaveButton: null,
+    fileDescSaveButton: null,
     filePathInput: null,
     fileIdInput: null,
     fileSizeInput: null,
     fileCreatedInput: null,
     fileModifiedInput: null,
+    fileDescTextarea: null,
 
     initPreviewTab() {
         this.preview = document.getElementById('file-preview');
@@ -25,15 +27,21 @@ export const filePreviewView = {
 
         this.fileNameInput = document.getElementById('file-name');
         this.fileNameSaveButton = document.getElementById('file-name-save');
+        this.fileDescSaveButton = document.getElementById('file-desc-save');
         this.filePathInput = document.getElementById('file-path');
         this.fileIdInput = document.getElementById('file-id');
         this.fileSizeInput = document.getElementById('file-size');
         this.fileCreatedInput = document.getElementById('file-creation-date');
         this.fileModifiedInput = document.getElementById('file-modified-date');
+        this.fileDescTextarea = document.getElementById('file-description');
     },
 
     getFileNameValue() {
         return this.fileNameInput.value;
+    },
+
+    getFileDescValue() {
+        return this.fileDescTextarea.value;
     },
 
     setFilePathValue(path) {
@@ -48,6 +56,7 @@ export const filePreviewView = {
         this.fileSizeInput.value = formatSize(file.size) || '';
         this.fileCreatedInput.value = formatBirthtime(file.created_at) || '';
         this.fileModifiedInput.value = formatBirthtime(file.last_modified) || '';
+        this.fileDescTextarea.value = file.description || '';
     },
 
     clearFileInfo() {
@@ -58,6 +67,7 @@ export const filePreviewView = {
         this.fileSizeInput.value = '';
         this.fileCreatedInput.value = '';
         this.fileModifiedInput.value = '';
+        this.fileDescTextarea.value = '';
     },
 
     clearTags() {
@@ -173,6 +183,10 @@ export const filePreviewView = {
 
     onFileNameSaveClick(handler) {
         this.fileNameSaveButton.addEventListener('click', handler);
+    },
+
+    onFileDescSaveClick(handler) {
+        this.fileDescSaveButton.addEventListener('click', handler);
     },
 
     onFileNameInput(handler) {

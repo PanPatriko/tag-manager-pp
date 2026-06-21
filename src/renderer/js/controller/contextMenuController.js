@@ -2,6 +2,7 @@ import { filesModel } from "../model/filesModel.js";
 import { fileTagsModel } from "../model/fileTagsModel.js";
 import { i18nModel } from '../model/i18nModel.js';
 import { locationsModel } from '../model/locationsModel.js';
+import { TagOperation } from '../model/searchModel.js';
 import { tagsModel } from "../model/tagsModel.js";
 
 import { contextMenuView } from '../view/contextMenuView.js';
@@ -13,6 +14,7 @@ import { locationModalController } from "./locationModalController.js"
 import { locationsController } from "./locationsController.js";
 import { paginationController } from "./paginationController.js";
 import { previewTabController } from "./previewTabController.js";
+import { addTag } from "./searchController.js";
 import { tagsController } from "./tagsController.js";
 import { tagsModalController } from "./tagsModalController.js";
 
@@ -75,17 +77,35 @@ export const contextMenuController = {
             let items = [];
 
             if (target.closest('.tag-item')) {
+                const tag = tagsModel.findTagById(id);
+
+                const buttonData = [
+                    { operation: TagOperation.AND, title: i18nModel.t(`header.${TagOperation.AND.name}Btn`), onClick: () => addTag(tag, TagOperation.AND) },
+                    { operation: TagOperation.OR, title: i18nModel.t(`header.${TagOperation.OR.name}Btn`), onClick: () => addTag(tag, TagOperation.OR) },
+                    { operation: TagOperation.NOT, title: i18nModel.t(`header.${TagOperation.NOT.name}Btn`), onClick: () => addTag(tag, TagOperation.NOT) }
+                ];
+
                 items = [
                     { type: 'button', label: i18nModel.t('contextMenu.addChildTag'), onClick: () => addChildTag(id) },
                     { type: 'button', label: i18nModel.t('contextMenu.edit'), onClick: () => editTag(id) },
-                    { type: 'button', label: i18nModel.t('contextMenu.delete'), onClick: () => confirmDeleteTag(id) }
+                    { type: 'button', label: i18nModel.t('contextMenu.delete'), onClick: () => confirmDeleteTag(id) },
+                    { type: 'search-suggestion', data: buttonData }
                 ];
             }
 
             if (target.closest('.file-tag-item')) {
+                const tag = tagsModel.findTagById(id);
+
+                const buttonData = [
+                    { operation: TagOperation.AND, title: i18nModel.t(`header.${TagOperation.AND.name}Btn`), onClick: () => addTag(tag, TagOperation.AND) },
+                    { operation: TagOperation.OR, title: i18nModel.t(`header.${TagOperation.OR.name}Btn`), onClick: () => addTag(tag, TagOperation.OR) },
+                    { operation: TagOperation.NOT, title: i18nModel.t(`header.${TagOperation.NOT.name}Btn`), onClick: () => addTag(tag, TagOperation.NOT) }
+                ];
+
                 items = [
                     { type: 'button', label: i18nModel.t('contextMenu.edit'), onClick: () => editTag(id) },
-                    { type: 'button', label: i18nModel.t('contextMenu.delete'), onClick: () => confirmDeleteFileTag(id) }
+                    { type: 'button', label: i18nModel.t('contextMenu.delete'), onClick: () => confirmDeleteFileTag(id) },
+                    { type: 'search-suggestion', data: buttonData }
                 ];
             }
 

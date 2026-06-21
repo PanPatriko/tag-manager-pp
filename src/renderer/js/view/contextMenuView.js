@@ -47,6 +47,22 @@ export const contextMenuView = {
                 div.appendChild(input);
                 menu.appendChild(div);
             }
+
+            else if (item.type === 'search-suggestion') {
+                const buttonsContainer = document.createElement('div');
+                buttonsContainer.className = 'suggestion-buttons';
+
+                item.data.forEach(data => {
+                    const button = document.createElement('button');
+                    button.className = `suggestion-button ${data.operation.name}`;
+                    button.textContent = data.operation.sign;
+                    button.setAttribute('title', data.title);
+                    button.onclick = data.onClick;
+                    buttonsContainer.appendChild(button);
+                });
+
+                menu.appendChild(buttonsContainer);
+            }
         });
 
         document.body.appendChild(menu);

@@ -212,10 +212,10 @@ Add new strings and use `i18nModel.t('key')` to retrieve translations.
 - [ ] File preview for more file types (pdf, txt)
 - [ ] Customizable color themes (beyond day/night modes)
 - [ ] Drag-And-Drop tag organization
-- [ ] Tags context menu with quick search integration
 - [ ] React component migration
 - [ ] Unit tests
 - [ ] Intergration with local LLM, automatic file recognition and tagging
+- [X] Tags context menu with quick search integration
 - [X] Editable file description field
 
 ## Contributing

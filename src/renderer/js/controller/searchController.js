@@ -121,7 +121,7 @@ export const searchController = {
     }
 }
 
-function addTag(tag, tagOperation) {
+export function addTag(tag, tagOperation) {
     const tagTitle = tagsView.renderTagHierarchyString(
         tagsModel.buildSingleTagHierarchy(tag));
 

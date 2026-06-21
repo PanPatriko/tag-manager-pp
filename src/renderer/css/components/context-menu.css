@@ -35,8 +35,26 @@ body.dark-theme .context-menu {
     cursor: pointer;
 }
 
+.context-menu .suggestion-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.context-menu .suggestion-button {
+    margin: 0 5px 5px 5px;
+    padding: 0px 10px 0px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
 .context-menu button:hover {
     transform: none;
+}
+
+.context-menu .suggestion-button {
+    transform: translateY(5px);
 }
 
 body.light-theme .context-menu div {

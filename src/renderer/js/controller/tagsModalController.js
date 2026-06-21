@@ -92,7 +92,7 @@ async function saveTag() {
 }
 
 function handleParentTagSelection(tag, hierarchy) {
-    if (tagsModel.isDescendantTag(modalModel.tagToEdit, tag)) {
+    if (!tagsModel.isAllowedParentTag(tag)) {
         showPopup(i18nModel.t('alert.notAllowedParentTag'), 'warning');
         return;
     }
@@ -104,17 +104,19 @@ function handleParentTagSelection(tag, hierarchy) {
 }
 
 function searchParentTag(query) {
-    const matchingTags = tagsModel.searchTags(query, settingsModel.tagModalMode);
+    let tags = tagsModel.searchTags(query, settingsModel.tagModalMode);
+    tags = tagsModel.filterAllowedParentTags(tags);
+
     tagsModalView.clearParentSuggestions();
 
-    if (matchingTags.length === 0) {
+    if (tags.length === 0) {
         tagsModalView.hideParentSuggestions();
         return;
     }
 
     tagsModalView.showParentSuggestions();
 
-    matchingTags.forEach(tag => {
+    tags.forEach(tag => {
         const hierarchy = tagsModel.buildSingleTagHierarchy(tag);
         const li = tagsModalView.renderParentSuggestion(hierarchy);
 

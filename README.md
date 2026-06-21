@@ -203,7 +203,7 @@ Translations are located in `src/renderer/locales/`:
 Add new strings and use `i18nModel.t('key')` to retrieve translations.
 
 ## Known Issues
-- A tag can be its own parent tag, which causes an error when searching for tags
+- 
 
 ## Future Plans
 

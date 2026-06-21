@@ -13,7 +13,7 @@
     "alert.noFileTags": "This file has no tags",
     "alert.noFilesSelected": "No files selected",
     "alert.noTagsSelected": "No tags selected",
-    "alert.notAllowedParentTag": "You can't set a child tag as parent tag",
+    "alert.notAllowedParentTag": "Selected tag cannot be set as parent tag",
     "alert.noFilesToCheck": "No files to check",
     "alert.noMetadataLoaded": "File has no metadata loaded. Please wait until metadata is loaded and try again",
     "alert.noMissingFiles": "No missing files found",

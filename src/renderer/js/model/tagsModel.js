@@ -1,3 +1,5 @@
+import { modalModel } from "../model/modalModel.js";
+
 let tags = [];
 let copiedTags = [];
 
@@ -71,6 +73,15 @@ export const tagsModel = {
             console.warn(`Unknown search mode: ${mode}`);
             return [];
         }
+    },
+
+    isAllowedParentTag(tag) { 
+        return !this.isDescendantTag(modalModel.tagToEdit, tag) &&
+            modalModel.tagToEdit.id !== tag.id
+    },
+
+    filterAllowedParentTags(tags) {
+        return tags.filter(tag => this.isAllowedParentTag(tag));
     },
     
     buildTagHierarchy(tags = null) {

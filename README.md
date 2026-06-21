@@ -203,20 +203,22 @@ Translations are located in `src/renderer/locales/`:
 Add new strings and use `i18nModel.t('key')` to retrieve translations.
 
 ## Known Issues
-- 
+- A tag can be its own parent tag, which causes an error when searching for tags
 
 ## Future Plans
-
-- [ ] Background file scanner that automatically detects modified or moved files to ensure they retain their tags
-- [ ] Finding duplicates
-- [ ] File preview for more file types (pdf, txt)
-- [ ] Customizable color themes (beyond day/night modes)
-- [ ] Drag-And-Drop tag organization
-- [ ] React component migration
-- [ ] Unit tests
-- [ ] Intergration with local LLM, automatic file recognition and tagging
-- [X] Tags context menu with quick search integration
-- [X] Editable file description field
+- Big plans
+  - [ ] React component migration
+  - [ ] Unit tests
+  - [ ] Intergration with local LLM, automatic file recognition and tagging
+  - [ ] Background file scanner that automatically detects modified or moved files to ensure they retain their tags
+  - [ ] Extension of the app with explorer functions such as creating, moving and copying files.
+- Minor topics
+  - [ ] Finding duplicates
+  - [ ] File preview for more file types (pdf, txt)
+  - [ ] Customizable color themes (beyond day/night modes)
+  - [ ] Drag-And-Drop tag organization
+  - [ ] Tags context menu with quick search integration
+  - [ ] Editable file description field
 
 ## Contributing
 

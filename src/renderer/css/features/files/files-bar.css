@@ -1,10 +1,17 @@
-#files-bar {
+.files-bar {
     display: flex;
     flex-shrink: 0;
     padding: var(--spacing-xl);
     border-bottom: var(--border);
     box-sizing: border-box;
     overflow: auto;
+}
+
+.files-bar-inner {
+    display: inline-flex;
+    align-items: center;
+    min-width: min(100%, max-content);
+    margin: 0 auto;
 }
 
 .files-bar-group {
@@ -25,7 +32,7 @@
     color: var(--files-bar-info-color, #333);
 }
 
-#files-bar input {
+.files-bar input {
     padding: 5px;
     border: var(--border);
     border-radius: var(--border-radius-lg);
@@ -34,7 +41,7 @@
     text-align: center;
 }
 
-#files-bar select {
+.files-bar select {
     border-radius: var(--border-radius-lg);
     min-width: 3em;
     height: 3em;

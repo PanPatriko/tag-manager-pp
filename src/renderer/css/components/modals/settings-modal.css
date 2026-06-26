@@ -1,3 +1,7 @@
+#settings-modal .modal-content {
+    width: 33vw;
+}
+
 #settings-panel {
     padding: 10px;
     display: flex;
@@ -19,7 +23,7 @@
 }
 
 #settings-container li span {
-    flex: 1 1 50%;
+    flex: 1 1 80%;
     text-align: left;
     padding-right: 16px;
     white-space: nowrap;
@@ -29,10 +33,17 @@
 
 #settings-container li input,
 #settings-container li select {
-    flex: 1 1 50%;
-    max-width: 100px;
+    flex: 1 1 20%;
+    max-width: 20%;
     height: 20px;
     border-radius: 4px;
+    text-overflow: ellipsis;
+}
+
+#settings-container li div {
+    flex: 1 1 20%;
+    display: flex;
+    justify-content: center;
 }
 
 #clear-thumb-cache {

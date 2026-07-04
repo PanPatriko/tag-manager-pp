@@ -2,6 +2,9 @@
 const { ipcRenderer, contextBridge } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
+    // app
+    getAppVersion: () => ipcRenderer.invoke('app:get-version'),
+
     // tags.js
     getTags: () => ipcRenderer.invoke('dbtags:get-tags'),
     getTagById: (id) => ipcRenderer.invoke('dbtags:get-tag-by-id', id),

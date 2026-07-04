@@ -1,4 +1,4 @@
-const { ipcMain, shell, dialog } = require('electron');
+const { app, ipcMain, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -8,6 +8,9 @@ const { getTags, getTagById, createTag, updateTag, deleteTag } = require('./db/t
 const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile } = require('./db/files.js');
 const { getFileTags, addFileTag, deleteFileTag } = require('./db/filetags.js');
 const { getLocations, createLocation, updateLocation, deleteLocation } = require('./db/locations.js');
+
+// app
+ipcMain.handle('app:get-version', () => app.getVersion());
 
 // ipcMain.handle for tags.js
 ipcMain.handle('dbtags:get-tags', async (event,) => {

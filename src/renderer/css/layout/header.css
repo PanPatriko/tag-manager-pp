@@ -22,3 +22,7 @@ header {
 #open-settings-modal {
     background-image: url('../../images/settings.png');
 }
+
+#info-button {
+    background-image: url('../../images/info.png');
+}

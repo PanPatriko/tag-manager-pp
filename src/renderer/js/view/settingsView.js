@@ -97,6 +97,11 @@ export const settingsView = {
         el.addEventListener('click', () => handler());
     },
 
+    onInfoButtonClick(handler) {
+        const el = document.getElementById('info-button');
+        el.addEventListener('click', () => handler());
+    },
+
     onLanguageChange(handler) {
         this.languageSelect.addEventListener('change', (e) => handler(e.target.value));
     },

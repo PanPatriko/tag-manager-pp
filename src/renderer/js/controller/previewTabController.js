@@ -75,13 +75,11 @@ export const previewTabController = {
         }
     },
 
-    openTab(url, file) {
+    openTab() {
         if (this.previewWindow && !this.previewWindow.closed) {
-            this.previewWindow.focus();
-            this.previewWindow.postMessage({ type: 'update-preview', file }, '*');
-        } else {
-            this.previewWindow = window.open(url, 'filePreviewTab');
+            this.previewWindow.close();
         }
+        this.previewWindow = window.open('preview.html', 'filePreviewTab');
     },
 
     sendPostMessage(type, data) {

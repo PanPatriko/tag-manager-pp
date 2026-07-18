@@ -34,7 +34,8 @@ app.whenReady().then(() => {
 
 app.on('web-contents-created', (event, contents) => {
   contents.setWindowOpenHandler(({ url }) => {
-    if (url.endsWith('preview.html') || url.includes('preview.html?')) {
+    if (url.endsWith('preview.html') || url.includes('preview.html?') 
+      || url.endsWith('info.html') || url.includes('info.html?')) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {

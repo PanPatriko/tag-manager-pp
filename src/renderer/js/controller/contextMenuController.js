@@ -251,7 +251,7 @@ export const contextMenuController = {
         if (!filesModel.currentPreviewFile) return;
 
         sessionStorage.setItem('previewFile', JSON.stringify(filesModel.currentPreviewFile));
-        previewTabController.openTab("preview.html", filesModel.currentPreviewFile);
+        previewTabController.openTab();
     },
 }
 

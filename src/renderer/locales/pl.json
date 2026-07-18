@@ -57,6 +57,12 @@
     "common.save": "Zapisz",
     "common.search": "Szukaj",
 
+    "infoPage.about": "Zarządzanie tagami dla twoich plików i folderów",
+    "infoPage.github": "Zobacz więcej na moim GitHub",
+    "infoPage.title": "O TagManagerPP",
+    "infoPage.version": "Wersja",
+    "infoPage.version.unknown": "nieznana",
+
     "fileInfo": "Informacje o pliku",
     "fileInfo.creationDate": "Data utworzenia",
     "fileInfo.deleted": "Nie można znaleźć pliku. Prawdopodobnie został usunięty lub ma inną nazwę",

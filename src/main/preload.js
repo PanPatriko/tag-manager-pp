@@ -2,8 +2,6 @@
 const { ipcRenderer, contextBridge } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
-    // app
-    getAppVersion: () => ipcRenderer.invoke('app:get-version'),
 
     // tags.js
     getTags: () => ipcRenderer.invoke('dbtags:get-tags'),
@@ -46,6 +44,7 @@ contextBridge.exposeInMainWorld('api', {
 
     openFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
     showDialog: (options) => ipcRenderer.invoke('dialog:show-dialog', options),
+    getAppVersion: () => ipcRenderer.invoke('app:get-version'),
 
     fileExists: (path) => ipcRenderer.invoke('files:fileExists', path),
     getFilesInPath: (path) => ipcRenderer.invoke('files:getFilesInPath', path),

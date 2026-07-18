@@ -57,6 +57,12 @@
     "common.save": "Save",
     "common.search": "Search",
 
+    "infoPage.about": "Tag management for your files and folders",
+    "infoPage.github": "See more on my GitHub",
+    "infoPage.title": "About TagManagerPP",
+    "infoPage.version": "Version",
+    "infoPage.version.unknown": "unknown",
+
     "fileInfo": "File info",
     "fileInfo.creationDate": "Creation date",
     "fileInfo.deleted": "Cannot find file. Looks like it was deleted or renamed",

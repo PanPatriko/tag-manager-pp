@@ -6,6 +6,7 @@ import { settingsModel } from '../model/settingsModel.js';
 import { i18nView } from '../view/i18nView.js';
 import { settingsView } from '../view/settingsView.js';
 
+import { infoPageController } from './infoPageController.js';
 import { filesController } from './filesController.js';
 import { paginationController } from './paginationController.js';
 import { previewTabController } from './previewTabController.js';
@@ -54,10 +55,15 @@ export const settingsController = {
             previewTabController.sendPostMessage('update-theme', { theme: newTheme });
         });
 
+        settingsView.onInfoButtonClick(() => {
+            infoPageController.openTab();
+        });
+
         settingsView.onLanguageChange(async (lang) => {
             settingsModel.language = lang;
             await setLanguage(lang);
-            previewTabController.sendPostMessage('update-lang', { language: lang });
+            previewPageController.sendPostMessage('update-lang', { language: lang });
+            infoPageController.sendPostMessage('update-lang', { language: lang });
         });
 
         settingsView.onIconSizeChange((size) => {

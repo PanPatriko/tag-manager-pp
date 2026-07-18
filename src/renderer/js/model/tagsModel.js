@@ -77,7 +77,7 @@ export const tagsModel = {
 
     isAllowedParentTag(tag) { 
         return !this.isDescendantTag(modalModel.tagToEdit, tag) &&
-            modalModel.tagToEdit.id !== tag.id
+            modalModel.tagToEdit?.id !== tag.id
     },
 
     filterAllowedParentTags(tags) {

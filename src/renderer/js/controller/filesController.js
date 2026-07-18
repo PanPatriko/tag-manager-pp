@@ -9,7 +9,7 @@ import { paginationView } from '../view/paginationView.js';
 import { filePreviewController } from "./filePreviewController.js"
 import { historyController } from './historyController.js';
 import { paginationController  } from './paginationController.js';
-import { previewTabController } from './previewTabController.js';
+import { previewPageController } from './previewPageController.js';
 
 let lastSelectedIndex = null;
 let displayAbortController = null;
@@ -72,7 +72,7 @@ export const filesController = {
             await filePreviewController.renderFileInfo(current);
             await filePreviewController.renderFilePreview(current);
 
-            previewTabController.sendPostMessage('update-preview', { file: current });
+            previewPageController.sendPostMessage('update-preview', { file: current });
         });
 
         filesView.onPanelDblClick((event) => {
@@ -272,7 +272,7 @@ async function selectFile(file) {
     await filePreviewController.renderFileInfo(file);
     await filePreviewController.renderFilePreview(file);
 
-    previewTabController.sendPostMessage('update-preview', { file: file });
+    previewPageController.sendPostMessage('update-preview', { file: file });
 
     const currentFiles = paginationModel.getCurrentPageFiles();
     lastSelectedIndex = currentFiles.findIndex(f => f.path === file.path);

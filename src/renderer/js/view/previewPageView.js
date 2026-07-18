@@ -1,4 +1,4 @@
-export const previewTabView = {
+export const previewPageView = {
 
     init() {
         this.filePreview = document.getElementById('file-preview');

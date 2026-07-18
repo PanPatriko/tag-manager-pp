@@ -13,14 +13,14 @@ import { fileTagsModalController } from "./fileTagsModalController.js";
 import { locationModalController } from "./locationModalController.js"
 import { locationsController } from "./locationsController.js";
 import { paginationController } from "./paginationController.js";
-import { previewTabController } from "./previewTabController.js";
+import { previewPageController } from "./previewPageController.js";
 import { addTag } from "./searchController.js";
 import { tagsController } from "./tagsController.js";
 import { tagsModalController } from "./tagsModalController.js";
 
 export const contextMenuController = {
 
-    initPreviewTab() {
+    initpreviewPage() {
         window.openFileLocation = this.openFileLocation;
         window.openFileExt = this.openFileExt;
 
@@ -30,16 +30,16 @@ export const contextMenuController = {
 
             if (target.closest('.file-preview-image')) {
                 items = [
-                    { type: 'button', label: i18nModel.t('contextMenu.openExt'), onClick: () => openFileExt(previewTabController.file.path) },
-                    { type: 'button', label: i18nModel.t('contextMenu.openFileLocation'), onClick: () => openFileLocation(previewTabController.file.path) },
+                    { type: 'button', label: i18nModel.t('contextMenu.openExt'), onClick: () => openFileExt(previewPageController.file.path) },
+                    { type: 'button', label: i18nModel.t('contextMenu.openFileLocation'), onClick: () => openFileLocation(previewPageController.file.path) },
                 ];
             }
 
             if (target.closest('.file-preview-video')) {
                 const vid = document.querySelector('#file-preview > *');
                 items = [
-                    { type: 'button', label: i18nModel.t('contextMenu.openExt'), onClick: () => openFileExt(previewTabController.file.path) },
-                    { type: 'button', label: i18nModel.t('contextMenu.openFileLocation'), onClick: () => openFileLocation(previewTabController.file.path) },
+                    { type: 'button', label: i18nModel.t('contextMenu.openExt'), onClick: () => openFileExt(previewPageController.file.path) },
+                    { type: 'button', label: i18nModel.t('contextMenu.openFileLocation'), onClick: () => openFileLocation(previewPageController.file.path) },
                     { type: 'checkbox', label: i18nModel.t('contextMenu.vidRepeat'), checked: vid.loop, onchange: repeatCheckboxOnChange },
                     { type: 'checkbox', label: i18nModel.t('contextMenu.vidShowControls'), checked: vid.controls, onchange: controlsCheckboxOnChange }
                 ];
@@ -135,7 +135,7 @@ export const contextMenuController = {
 
                 paginationController.updateSelectedFileCount();
 
-                previewTabController.sendPostMessage('update-preview', { file: file });
+                previewPageController.sendPostMessage('update-preview', { file: file });
 
                 items = [
                     { type: 'button', label: i18nModel.t('contextMenu.editFileTags'), onClick: () => addTagFile() },
@@ -251,7 +251,7 @@ export const contextMenuController = {
         if (!filesModel.currentPreviewFile) return;
 
         sessionStorage.setItem('previewFile', JSON.stringify(filesModel.currentPreviewFile));
-        previewTabController.openTab();
+        previewPageController.openTab();
     },
 }
 

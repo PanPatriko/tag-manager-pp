@@ -9,7 +9,7 @@ import { settingsView } from '../view/settingsView.js';
 import { infoPageController } from './infoPageController.js';
 import { filesController } from './filesController.js';
 import { paginationController } from './paginationController.js';
-import { previewTabController } from './previewTabController.js';
+import { previewPageController } from './previewPageController.js';
 
 export const settingsController = {
     
@@ -52,7 +52,7 @@ export const settingsController = {
             const newTheme = settingsModel.theme === 'light-theme' ? 'dark-theme' : 'light-theme';
             settingsModel.theme = newTheme;
             document.body.className = newTheme;
-            previewTabController.sendPostMessage('update-theme', { theme: newTheme });
+            previewPageController.sendPostMessage('update-theme', { theme: newTheme });
         });
 
         settingsView.onInfoButtonClick(() => {

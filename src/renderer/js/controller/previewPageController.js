@@ -1,25 +1,25 @@
 import { i18nModel } from '../model/i18nModel.js';
 import { settingsModel } from '../model/settingsModel.js';
 
-import { previewTabView } from '../view/previewTabView.js';
+import { previewPageView } from '../view/previewPageView.js';
 
 import { contextMenuController } from './contextMenuController.js';
 import { filePreviewController } from './filePreviewController.js';
 
-export const previewTabController = {
+export const previewPageController = {
     file: null,
     previewWindow: null,
 
     async init() {
 
-        previewTabView.init();
-        filePreviewController.initPreviewTab();
-        contextMenuController.initPreviewTab();
+        previewPageView.init();
+        filePreviewController.initpreviewPage();
+        contextMenuController.initpreviewPage();
 
-        previewTabView.setTheme(settingsModel.theme);
+        previewPageView.setTheme(settingsModel.theme);
 
         await i18nModel.load(settingsModel.language);
-        previewTabView.setPageTitle(i18nModel.t('previewTab.title') || 'File Preview');
+        previewPageView.setPageTitle(i18nModel.t('previewPage.title') || 'File Preview');
 
         this.setupEventListeners();
         
@@ -60,11 +60,11 @@ export const previewTabController = {
 
         if (type === 'update-lang' && language) {
             await i18nModel.load(language);
-            previewTabView.setPageTitle(i18nModel.t('previewTab.title') || 'File Preview');
+            previewPageView.setPageTitle(i18nModel.t('previewPage.title') || 'File Preview');
         }
 
         if (type === 'update-theme' && theme) {
-            previewTabView.setTheme(theme);
+            previewPageView.setTheme(theme);
         }
     },
 
@@ -79,7 +79,7 @@ export const previewTabController = {
         if (this.previewWindow && !this.previewWindow.closed) {
             this.previewWindow.close();
         }
-        this.previewWindow = window.open('preview.html', 'filePreviewTab');
+        this.previewWindow = window.open('preview.html', 'filepreviewPage');
     },
 
     sendPostMessage(type, data) {

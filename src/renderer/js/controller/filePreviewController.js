@@ -9,7 +9,7 @@ import { rightSidebarView } from '../view/rightSidebarView.js';
 import { tagsView, TagClass } from '../view/tagsView.js';
 
 import { filesController } from './filesController.js';
-import { previewTabController } from './previewTabController.js';
+import { previewPageController } from './previewPageController.js';
 
 let currentDetach = null;
 let isResizing = false;
@@ -17,8 +17,8 @@ let fileExists = null;
 
 export const  filePreviewController = {
 
-    initPreviewTab() {
-        filePreviewView.initPreviewTab();
+    initpreviewPage() {
+        filePreviewView.initpreviewPage();
     },
 
     init() {
@@ -227,7 +227,7 @@ async function handleFileNameSave() {
 
     try {
         filePreviewController.releasePreviewResources();
-        previewTabController.releasePreview();
+        previewPageController.releasePreview();
 
         // Give Chromium a moment to tear down video decoding/file handles
         // before the main process attempts the filesystem rename.
@@ -239,7 +239,7 @@ async function handleFileNameSave() {
         if (!result || !result.success) {
             const errMsg = result?.error ?? 'Unknown';
             await filePreviewController.renderFilePreview(current);
-            previewTabController.sendPostMessage('update-preview', { file: current });
+            previewPageController.sendPostMessage('update-preview', { file: current });
             showPopup(i18nModel.t('alert.changeFileNameErr') + errMsg, 'error');
             return;
         }
@@ -259,13 +259,13 @@ async function handleFileNameSave() {
 
         await filePreviewController.renderFileInfo(current);
         await filePreviewController.renderFilePreview(current);
-        previewTabController.sendPostMessage('update-preview', { file: current });
+        previewPageController.sendPostMessage('update-preview', { file: current });
 
         // refresh preview info and file list UI
         filesController.displayFiles();
     } catch (err) {
         await filePreviewController.renderFilePreview(current);
-        previewTabController.sendPostMessage('update-preview', { file: current });
+        previewPageController.sendPostMessage('update-preview', { file: current });
         showPopup(i18nModel.t('alert.changeFileNameErr') + err, 'error');
     }
 }

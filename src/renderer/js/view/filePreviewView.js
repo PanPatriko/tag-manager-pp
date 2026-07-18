@@ -1,21 +1,8 @@
 import { formatSize, formatBirthtime } from '../utils.js';
 
 export const filePreviewView = {
-    info: null,
-    preview: null,
-    fileTagsTree: null,
 
-    fileNameInput: null,
-    fileNameSaveButton: null,
-    fileDescSaveButton: null,
-    filePathInput: null,
-    fileIdInput: null,
-    fileSizeInput: null,
-    fileCreatedInput: null,
-    fileModifiedInput: null,
-    fileDescTextarea: null,
-
-    initPreviewTab() {
+    initpreviewPage() {
         this.preview = document.getElementById('file-preview');
     },
 

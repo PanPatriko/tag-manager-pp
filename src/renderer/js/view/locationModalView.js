@@ -1,8 +1,4 @@
 export const locationModalView = {
-    modal: null,
-    title: null,
-    name: null,
-    path: null,
 
     init() {
         this.modal = document.getElementById('location-form-modal');

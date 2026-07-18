@@ -1,9 +1,4 @@
 export const leftSidebarView = {
-    leftSidebar: null,
-    resizeHandle: null,
-    leftSidebarToggle: null,
-    leftSidebarItems: null,
-    menuElements: null,
 
     init() {
         this.leftSidebar = document.getElementById('left-sidebar');

@@ -2,12 +2,6 @@ const path = window.api.path;
 
 export const locationsView = {
 
-    locationPanel: null,
-    locationContainer: null,
-    directoryContainer: null,
-    findFilesBtn: null,
-    loadingBar: null,
-
     init() {
         this.locationPanel = document.getElementById('location-panel');
         this.locationContainer = document.getElementById('location-container');

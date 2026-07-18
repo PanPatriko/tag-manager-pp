@@ -1,10 +1,4 @@
 export const fileTagsModalView = {
-    fileTagFormModal: null,
-    addTagsButton: null,
-    removeTagsButton: null,
-    searchInput: null,
-    tagsContainer: null,
-    showChildTags: null,
 
     init() {
         this.fileTagFormModal = document.getElementById('file-tag-form-modal');

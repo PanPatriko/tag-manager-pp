@@ -1,8 +1,4 @@
 export const filesView = {
-    sortBy: null,
-    sortOrder: null,
-    loadingBar: null,
-    panel: null,
 
     init() {
         this.sortBy = document.getElementById('sort-by-select');

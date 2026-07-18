@@ -1,7 +1,4 @@
 export const layoutView = {
-    leftSidebar: null,
-    rightSidebar: null,
-    content: null,
 
     init() {
         this.leftSidebar = document.getElementById("left-sidebar");

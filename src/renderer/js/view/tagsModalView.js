@@ -2,15 +2,6 @@ import { tagsView } from "./tagsView.js";
 
 export const tagsModalView = {
 
-    modal: null,
-    title: null,
-    tagName: null,
-    tagColor: null,
-    tagTextColor: null,
-    parentTag: null,
-    parentTagName: null,
-    parentTagSuggestions: null,
-
     init() {
         this.modal = document.getElementById('tag-form-modal');
         this.title = document.getElementById('tag-modal-title');

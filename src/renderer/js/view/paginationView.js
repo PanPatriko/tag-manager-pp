@@ -2,15 +2,6 @@ import { inputAutoResize } from '../utils.js';
 
 export const paginationView = {
 
-    pagesSelect: null,
-    prevPageButton: null,
-    nextPageButton: null,
-    parentDirButton: null,
-    fileCount: null,
-    selectedFileCount: null,
-    currentFiles: null,
-    dirName: null,
-
     init () {
         this.pagesSelect = document.getElementById('file-pages');
         this.prevPageButton = document.getElementById('prev-page');

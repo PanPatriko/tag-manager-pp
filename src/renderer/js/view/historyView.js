@@ -1,6 +1,4 @@
 export const historyView = {
-    prevBtn: null,
-    nextBtn: null,
 
     init() {
         this.prevBtn = document.getElementById('prev-button');

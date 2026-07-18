@@ -1,8 +1,5 @@
 export const tagsView = {
 
-    tagsContainer: null,
-    fileTagsContainer: null,
-
     init() {
         this.tagsContainer = document.getElementById('tags-container');
         this.fileTagsContainer = document.getElementById('file-tags-container');

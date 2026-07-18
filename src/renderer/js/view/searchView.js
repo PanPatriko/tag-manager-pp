@@ -1,10 +1,5 @@
 export const searchView = {
 
-    tagsContainer: null,
-    searchInput: null,
-    searchButton: null,
-    suggestions: null,
-
     init() {
         this.tagsContainer = document.getElementById('search-tags-container');
         this.searchInput = document.getElementById('search-input');

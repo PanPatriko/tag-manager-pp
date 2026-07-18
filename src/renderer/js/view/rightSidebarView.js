@@ -3,12 +3,6 @@ let fileTagsSectionIsHidden = false;
 
 export const rightSidebarView = {
 
-    rightSidebar: null,
-    rightSidebarItems: null,
-    rightSidebarToggle: null,
-    fileInfoSection: null,
-    fileTagsSection: null,
-
     init() {
         this.rightSidebar = document.getElementById('right-sidebar');
         this.rightSidebarItems = document.querySelectorAll(".right-sidebar-item");

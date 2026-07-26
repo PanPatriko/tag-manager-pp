@@ -38,7 +38,7 @@
     border-radius: 5px;
     overflow: hidden;
     transition: background-color var(--transition-slow) ease, box-shadow var(--transition-normal) ease;
-    animation: fadeIn var(--animation-fade-in);
+    animation: fadeIn 0.3s ease-in-out;
 }
 
 .file-container-text {

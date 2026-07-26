@@ -15,12 +15,14 @@ export const tagsModalController = {
     init() {
         tagsModalView.init();
 
-        tagsView.onAddTagClick(() => { this.openNewTagModal(); })
+        tagsView.onAddTagClick(async () => { await this.openNewTagModal(); })
         tagsModalView.onCancelClick(closeModal);
 
         tagsModalView.onOkClick(saveTag);
 
-        tagsModalView.onClearParentTagClick(() => {
+        tagsModalView.onParentTagClick((event) => {
+            const tagLabel = tagsModalView.getClosestParentTagLabel(event.target);
+            if (!tagLabel) return;
             modalModel.selectedParentTag = null;
             tagsModalView.clearParentTag();
         });
@@ -46,14 +48,44 @@ export const tagsModalController = {
                 tagsModalView.hideParentSuggestions();
             }, 200);
         });
+
+        tagsModalView.onRelatedTagNameInput(() => {
+            const query = tagsModalView.getRelatedTagNameValue();
+            if (query.length > 0) {
+                searchRelatedTags(query);
+            } else {
+                tagsModalView.hideRelatedTagsSuggestions();
+            }
+        });
+
+        tagsModalView.onRelatedTagNameFocus(() => {
+            const query = tagsModalView.getRelatedTagNameValue();
+            if (query.length > 0) {
+                tagsModalView.showRelatedTagsSuggestions();
+            }
+        });
+
+        tagsModalView.onRelatedTagNameBlur(() => {
+            setTimeout(() => {
+                tagsModalView.hideRelatedTagsSuggestions();
+            }, 200);
+        });
+
+        tagsModalView.onRelatedTagsContainerClick((event) => {
+            const target = event.target;
+            if (tagsModalView.isRelatedTagClicked(target)) {
+                modalModel.removeRelatedTagId(parseInt(target.dataset.id));
+                tagsModalView.removeRelatedTag(target);
+            }
+        });
     },
 
-    openNewTagModal(parentTag) {
-        openTagModal({ mode: ModalMode.NEW, parentTag });
+    async openNewTagModal(parentTag) {
+        await openTagModal({ mode: ModalMode.NEW, parentTag });
     },
 
-    openEditTagModal(tag) {
-        openTagModal({ mode: ModalMode.EDIT, tag });
+    async openEditTagModal(tag) {
+        await openTagModal({ mode: ModalMode.EDIT, tag });
     }
 
 }
@@ -61,6 +93,8 @@ export const tagsModalController = {
 function closeModal() {
     modalModel.tagToEdit = null;
     modalModel.selectedParentTag = null;
+    modalModel.relatedTagIds = [];
+    modalModel.deletedRelatedTagIds = [];
     tagsModalView.closeModal();
 }
 
@@ -79,9 +113,12 @@ async function saveTag() {
 
     if (modalModel.modalMode === ModalMode.EDIT) {
         await tagsModel.updateTag(modalModel.tagToEdit.id, tagName, parentId, color, textColor);
+        await createTagRelations(modalModel.tagToEdit.id);
+        await deleteTagRelations(modalModel.tagToEdit.id);
     } else if (modalModel.modalMode === ModalMode.NEW) {
         for (const tagName of tagNames) {
-            await tagsModel.createTag(tagName, parentId, color, textColor);
+            const newTag = await tagsModel.createTag(tagName, parentId, color, textColor);
+            await createTagRelations(newTag.id);
         }
     } else {
         console.error('saveTag: Unknown modal mode:', modalModel.modalMode);
@@ -101,6 +138,14 @@ function handleParentTagSelection(tag, hierarchy) {
     tagsModalView.clearParentTag();
     tagsModalView.setSelectedParentTag(hierarchy);
     tagsModalView.hideParentSuggestions();
+}
+
+function handleRelatedTagSelection(tag) {
+    if (modalModel.canAddRelatedTag(tag.id)) {
+        modalModel.addRelatedTagId(tag.id)
+        tagsModalView.addRelatedTag(tag);
+    }
+    tagsModalView.clearRelatedTagName();
 }
 
 function searchParentTag(query) {
@@ -123,13 +168,36 @@ function searchParentTag(query) {
         li.addEventListener('click', () => handleParentTagSelection(tag, hierarchy));
     });
 
-    highlightText(query, 'parent-name-suggestions', 'li span:last-child');
+    highlightText(query, 'parent-suggestions', 'li span:last-child');
 }
 
-function openTagModal({ mode, tag = null, parentTag = null }) {
-    modalModel.modalMode = mode;
+function searchRelatedTags(query) {
+    let tags = tagsModel.searchTags(query, settingsModel.tagModalMode);
 
-    let title, tagName, tagColor, tagTextColor, tagHierarchy;
+    tagsModalView.clearRelatedTagsSuggestions();
+
+    if (tags.length === 0) {
+        tagsModalView.hideRelatedTagsSuggestions();
+        return;
+    }
+
+    tagsModalView.showRelatedTagsSuggestions();
+
+    tags.forEach(tag => {
+        const hierarchy = tagsModel.buildSingleTagHierarchy(tag);
+        const li = tagsModalView.renderRelatedTagsSuggestion(hierarchy);
+
+        li.addEventListener('click', () => handleRelatedTagSelection(tag));
+    });
+
+    highlightText(query, 'related-tag-suggestions', 'li span:last-child');
+}
+
+async function openTagModal({ mode, tag = null, parentTag = null }) {
+    modalModel.modalMode = mode;
+    modalModel.relatedTagIds = [];
+
+    let title, tagName, tagColor, tagTextColor, tagHierarchy, relatedTags = [];
 
     if (mode === ModalMode.NEW) {
         modalModel.selectedParentTag = parentTag;
@@ -139,6 +207,8 @@ function openTagModal({ mode, tag = null, parentTag = null }) {
             tagHierarchy = tagsModel.buildSingleTagHierarchy(parentTag);
             tagColor = parentTag.color;
             tagTextColor = parentTag.textColor;
+            relatedTags = await tagsModel.getRelatedTags(parentTag.id);
+            relatedTags.forEach(tag => modalModel.addRelatedTagId(tag.id));
                 
         } else {
             tagHierarchy = null;
@@ -157,8 +227,30 @@ function openTagModal({ mode, tag = null, parentTag = null }) {
         tagColor = tag.color;
         tagTextColor = tag.textColor;
         tagHierarchy = parent ? tagsModel.buildSingleTagHierarchy(parent) : null;
+        relatedTags = await tagsModel.getRelatedTags(tag.id);
+        relatedTags.forEach(tag => modalModel.addRelatedTagId(tag.id));
     }
 
-    const tagModalState = new TagModalState({ title, tagName, tagColor, tagTextColor, tagHierarchy });
+    const tagModalState = new TagModalState({ title, tagName, tagColor, tagTextColor, tagHierarchy, relatedTags });
     tagsModalView.openModal(tagModalState);
+}
+
+async function createTagRelations(tagId) {
+    for (const relatedTagId of modalModel.relatedTagIds) {
+        try {
+            await tagsModel.createTagRelation(tagId, relatedTagId);
+        } catch (error) {
+            console.error('createTagRelations: error creating relation', error);
+        }
+    }
+}
+
+async function deleteTagRelations(tagId) {
+    for (const relatedTagId of modalModel.deletedRelatedTagIds) {
+        try {
+            await tagsModel.deleteTagRelation(tagId, relatedTagId);
+        } catch (error) {
+            console.error('deleteTagRelations: error deleting relation', error);
+        }
+    }
 }

@@ -258,7 +258,7 @@ export const contextMenuController = {
 async function editTag(id) {
     const tag = tagsModel.findTagById(id);
     if (tag) {
-        tagsModalController.openEditTagModal(tag);
+        await tagsModalController.openEditTagModal(tag);
     } else {
         console.warn('Tag not found:', id);
     }
@@ -267,7 +267,7 @@ async function editTag(id) {
 async function addChildTag(id) {
     const tag = tagsModel.findTagById(id);
     if (tag) {
-        tagsModalController.openNewTagModal(tag);
+        await tagsModalController.openNewTagModal(tag);
     } else {
         console.warn('Tag not found:', id);
     }

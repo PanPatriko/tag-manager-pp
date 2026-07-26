@@ -4,6 +4,7 @@
 @import 'base/elements.css';
 @import 'base/utils.css';
 @import 'base/scrollbar.css';
+@import 'base/animations.css';
 
 /* Layout */
 @import 'layout/content.css';

@@ -8,6 +8,7 @@ const { getTags, getTagById, createTag, updateTag, deleteTag } = require('./db/t
 const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile } = require('./db/files.js');
 const { getFileTags, addFileTag, deleteFileTag } = require('./db/filetags.js');
 const { getLocations, createLocation, updateLocation, deleteLocation } = require('./db/locations.js');
+const { getRelatedTags, createRelation, deleteRelation } = require('./db/tag_relations.js');
 
 // ipcMain.handle for tags.js
 ipcMain.handle('dbtags:get-tags', async (event,) => {
@@ -105,6 +106,19 @@ ipcMain.handle('dblocations:update-location', async (event, locationData) => {
 
 ipcMain.handle('dblocations:delete-location', async (event, locationId) => {
   return await deleteLocation(locationId);
+});
+
+// ipcMain.handle for tag_relations.js
+ipcMain.handle('dbtagrelations:get-related-tags', async (event, tagId) => {
+  return await getRelatedTags(tagId);
+});
+
+ipcMain.handle('dbtagrelations:create-relation', async (event, sourceTagId, targetTagId) => {
+  return await createRelation(sourceTagId, targetTagId);
+});
+
+ipcMain.handle('dbtagrelations:delete-relation', async (event, sourceTagId, targetTagId) => {
+  return await deleteRelation(sourceTagId, targetTagId);
 });
 
 // ipcMain.handle for path and shell operations

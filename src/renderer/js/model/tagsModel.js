@@ -21,10 +21,29 @@ export const tagsModel = {
         return tags;
     },
 
+    async getRelatedTags(tagId) {
+        const rawTags = await window.api.getRelatedTags(tagId);
+        const relatedTags = rawTags.map(record => new Tag(record));
+        if (!Array.isArray(relatedTags)) {
+            console.error('getRelatedTags: window.api.getRelatedTags() did not return an array', relatedTags);
+            relatedTags = [];
+        }
+        return relatedTags;
+    },
+
     async createTag(name, parent_id, color, textcolor) {
         const tagData = { name, parent_id, color, textcolor };
-        const newTag = await window.api.createTag(tagData);
-        tags.push(new Tag(newTag));
+        const newTag = new Tag(await window.api.createTag(tagData));
+        tags.push(newTag);
+        return newTag;
+    },
+
+    async createTagRelation(tagId, relatedTagId) {
+        await window.api.createRelation(tagId, relatedTagId);
+    },
+
+    async deleteTagRelation(tagId, relatedTagId) {
+        await window.api.deleteRelation(tagId, relatedTagId);
     },
 
     async updateTag(id, name, parent_id, color, textcolor) {

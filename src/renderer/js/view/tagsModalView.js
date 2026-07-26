@@ -12,7 +12,11 @@ export const tagsModalView = {
 
         this.parentTag = document.getElementById('parent-tag');
         this.parentTagName = document.getElementById('parent-name');
-        this.parentTagSuggestions = document.getElementById('parent-name-suggestions');
+        this.parentTagSuggestions = document.getElementById('parent-suggestions');
+
+        this.relatedTags = document.getElementById('related-tags');
+        this.relatedTagName = document.getElementById('related-tag-name');
+        this.relatedTagsSuggestions = document.getElementById('related-tag-suggestions');
     },
 
     getTagNameValue() { return this.tagName.value; },
@@ -23,9 +27,13 @@ export const tagsModalView = {
 
     getParentTagNameValue() { return this.parentTagName.value; },
 
+    getRelatedTagNameValue() { return this.relatedTagName.value; },
+
     closeModal() {
         this.parentTag.innerHTML = '';      
         this.parentTagName.value = '';
+        this.relatedTags.innerHTML = '';
+        this.relatedTagName.value = '';
         this.modal.classList.add('hidden');
     },
 
@@ -41,6 +49,8 @@ export const tagsModalView = {
         } else {
             this.parentTag.innerHTML = '';
         }
+
+        tagModalState.relatedTags.forEach(tag => this.addRelatedTag(tag));
 
         this.modal.classList.remove('hidden');
         this.tagName.focus();
@@ -76,6 +86,55 @@ export const tagsModalView = {
         this.parentTag.appendChild(div);
     },
 
+    getClosestParentTagLabel(target) {
+        return target.closest('.tag-label');
+    },
+
+    clearRelatedTagsSuggestions() {
+        this.relatedTagsSuggestions.innerHTML = '';
+    },
+
+    clearRelatedTagName() {
+        this.relatedTagName.value = '';
+    },
+
+    hideRelatedTagsSuggestions() {
+        this.relatedTagsSuggestions.classList.add('hidden');
+    },
+
+    showRelatedTagsSuggestions() {
+        this.relatedTagsSuggestions.classList.remove('hidden');
+    },
+
+    renderRelatedTagsSuggestion(tagHierarchy) {
+        const li = document.createElement('li');
+        const div = tagsView.renderTagHierarchyDiv(tagHierarchy);
+        li.appendChild(div);
+        this.relatedTagsSuggestions.appendChild(li);
+        return li;
+    },
+
+    addRelatedTag(tag) {
+        const tagDiv = document.createElement('div');
+
+        tagDiv.dataset.id = tag.id
+        tagDiv.className = 'tag';
+        tagDiv.textContent = tag.name;
+
+        tagDiv.style.color = tag.textColor;
+        tagDiv.style.backgroundColor = tag.color;
+
+        this.relatedTags.appendChild(tagDiv);
+    },
+
+    removeRelatedTag(tag) {
+        this.relatedTags.removeChild(tag);
+    },
+
+    isRelatedTagClicked(target) {
+        return target.className === 'tag';
+    },
+
     onCancelClick(handler) {
         const el = document.getElementById('tag-modal-cancel');
         el.addEventListener('click', () => handler());
@@ -87,9 +146,9 @@ export const tagsModalView = {
         el.addEventListener('click', () => handler());
     },
 
-    onClearParentTagClick(handler) {
-        const el = document.getElementById('clear-parent-tag');
-        el.addEventListener('click', () => handler());
+    onParentTagClick(handler) {
+        const el = document.getElementById('parent-tag');
+        el.addEventListener('click', (e) => handler(e));
     },
 
     onParentTagNameBlur(handler) {
@@ -102,5 +161,21 @@ export const tagsModalView = {
 
     onParentTagNameInput(handler) {
         this.parentTagName.addEventListener('input', () => handler());
+    },
+
+    onRelatedTagNameBlur(handler) {
+        this.relatedTagName.addEventListener('blur', () => handler());
+    },
+
+    onRelatedTagNameFocus(handler) {
+        this.relatedTagName.addEventListener('focus', () => handler());
+    },
+
+    onRelatedTagNameInput(handler) {
+        this.relatedTagName.addEventListener('input', () => handler());
+    },
+
+    onRelatedTagsContainerClick(handler) {
+        this.relatedTags.addEventListener('click', (event) => handler(event));
     }
 }

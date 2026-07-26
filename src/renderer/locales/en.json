@@ -104,6 +104,8 @@
     "modal.tag.parentName": "Parent tag",
     "modal.tag.parentNamePlaceholder": "Search and select parent tag ...",
     "modal.tag.parentClear": "Click to clear parent tag",
+    "modal.tag.relatedTags": "Related tags",
+    "modal.tag.relatedTagsPlaceholder": "Search and select related tags ...",
     "modal.tag.textColor": "Text color",
 
     "previewPage.title": "File preview",

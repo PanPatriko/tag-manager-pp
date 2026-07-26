@@ -3,70 +3,63 @@
    ======================================== */
 
 .tags-view ul {
-    margin-left: 10px;
+    margin: 2px 5px 2px 5px;
 }
 
 .tags-view li {
     margin: 2px;
-    border-radius: 10px;
-    cursor: pointer;
+    border-radius: 15px;
     word-wrap: break-word;
     display: inline-grid;
 }
 
 .parent-li {
+    margin: 1px !important;
     padding: 2px;
-    border: 2px solid rgb(133, 133, 133);
+    transition: border var(--transition-normal) ease;
 }
 
-body.light-theme .parent-li:hover {
+body.light-theme .parent-li {
     border: solid 2px rgba(0, 128, 255, 1);
 }
 
-body.dark-theme .parent-li:hover {
+body.dark-theme .parent-li {
     border: solid 2px rgb(255, 128, 0);
 }
 
 .parent-li.expanded {
-    border-top: dashed 2px transparent !important;
-    border-right: dashed 2px transparent !important;
-    border-bottom: dashed 2px transparent !important;
+    border: solid 2px transparent !important;
 }
 
 body.light-theme .parent-li.expanded:hover {
-    border-left: solid 2px rgba(0, 128, 255, 1);
+    border: solid 2px rgba(0, 128, 255, 1) !important;
 }
 
 body.dark-theme .parent-li.expanded:hover {
-    border-left: solid 2px rgba(255, 128, 0, 1);
+    border: solid 2px rgb(255, 128, 0) !important;
 }
 
 .tag-label {
     padding: 2px 5px;
-    border-radius: 10px;
+    border-radius: 40px;
+    cursor: pointer;
     font-size: small;
     font-weight: bold;
     text-align: center;
+    transition: transform var(--transition-normal) ease;
 }
 
 .tag-label:hover {
-    animation: linearGradient 2s linear infinite;
+    animation: pulseAnimation 2s linear infinite;
+} 
+
+.tag-label.highlight {
+    border-radius: 0;
+    padding: 0;
 }
 
-@keyframes linearGradient {
-    0% {
-        background-image: linear-gradient(-45deg, transparent calc(100%/3), white, transparent calc(200%/3));
-        background-size: 350% 100%;
-        background-position: bottom left;
-    }
-    50% {
-        background-image: linear-gradient(-45deg, transparent calc(100%/3), white, transparent calc(200%/3));
-        background-size: 350% 100%;
-        background-position: center center;
-    }
-    100% {
-        background-image: linear-gradient(-45deg, transparent calc(100%/3), white, transparent calc(200%/3));
-        background-size: 350% 100%;
-        background-position: bottom right;
-    }
+.tag-separator {
+    padding: 2px 5px;
+    font-size: small;
+    font-weight: bold;
 }

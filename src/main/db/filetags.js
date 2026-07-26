@@ -15,23 +15,6 @@ async function getFileTags(fileId) {
 
 async function addFileTag(fileId, tagId) {
     try {
-        const exists = await new Promise((resolve, reject) => {
-            db.get(
-                'SELECT 1 FROM file_tags WHERE file_id = ? AND tag_id = ?',
-                [fileId, tagId],
-                (err, row) => {
-                    if (err) reject(err);
-                    else resolve(row ? true : false);
-                }
-            );
-        });
-
-        if (exists) {
-            //throw new Error("Tag already exists for this file");
-            console.log(`Tag id=${tagId} already exists for this file id=${fileId}`);
-            return;
-        }
-
         await new Promise((resolve, reject) => {
             db.run('INSERT INTO file_tags (file_id, tag_id) VALUES (?, ?)', [fileId, tagId], function (err) {
                 if (err) {
@@ -42,6 +25,10 @@ async function addFileTag(fileId, tagId) {
             });
         });
     } catch (error) {
+        if (error.message.includes('UNIQUE constraint failed')) {
+            console.log(`Tag with ID ${tagId} is already associated with file ID ${fileId}`);
+            return;
+        }
         throw new Error("Error during adding tag to file: " + error.message);
     }
 }

@@ -32,6 +32,11 @@ contextBridge.exposeInMainWorld('api', {
     updateLocation: (locationData) => ipcRenderer.invoke('dblocations:update-location', locationData),
     deleteLocation: (locationId) => ipcRenderer.invoke('dblocations:delete-location', locationId),
 
+    // tag_relations.js
+    getRelatedTags: (tagId) => ipcRenderer.invoke('dbtagrelations:get-related-tags', tagId),
+    createRelation: (sourceTagId, targetTagId) => ipcRenderer.invoke('dbtagrelations:create-relation', sourceTagId, targetTagId),
+    deleteRelation: (sourceTagId, targetTagId) => ipcRenderer.invoke('dbtagrelations:delete-relation', sourceTagId, targetTagId),
+
     path: {
         join: (...args) => ipcRenderer.invoke('path-join', ...args),
         dirname: (p) => ipcRenderer.invoke('path-dirname', p),

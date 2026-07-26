@@ -79,7 +79,7 @@
     "header.orBtn": "Dodaj tag z operatorem OR",
     "header.searchPlaceholder": "Szukaj po tagach ...",
     "header.sidebar": "Pokaż/Schowaj panel boczny",
-    "header.theme": "Zmień styl",
+    "header.theme": "Zmień motyw",
 
     "loc.manageLocations": "Zarządzaj lokalizacjami",
     "loc.findFiles": "Odnajdź brakujące pliki w wybranej lokalizacji",
@@ -104,6 +104,8 @@
     "modal.tag.parentName": "Tag nadrzędny",
     "modal.tag.parentNamePlaceholder": "Wyszukaj i wybierz tag nadrzędny ...",
     "modal.tag.parentClear": "Kliknij aby wyczyścić tag nadrzędny",
+    "modal.tag.relatedTags": "Powiązane tagi",
+    "modal.tag.relatedTagsPlaceholder": "Wyszukaj i wybierz tagi do powiązania ...",
     "modal.tag.textColor": "Kolor tekstu",
 
     "previewPage.title": "Podgląd pliku",

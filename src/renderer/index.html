@@ -14,7 +14,7 @@
         <button id="toggle-tag-sidebar" class="ico-bttn" data-i18n-title="header.sidebar"></button>
         <button id="theme-toggle" class="ico-bttn" data-i18n-title="header.theme"></button>
         <button id="open-settings-modal" class="ico-bttn" data-i18n-title="settings"></button>
-        <button id="info-button" class="ico-bttn" data-i18n-title="settings"></button>
+        <button id="info-button" class="ico-bttn" data-i18n-title="infoPage.title"></button>
         <div id="search-container">
             <input type="text" id="search-input" data-i18n-placeholder="header.searchPlaceholder">
             <button id="search-button" class="ico-bttn" data-i18n-title="common.search"></button>
@@ -268,12 +268,17 @@
                 <span data-i18n="modal.tag.name"></span>
                 <input type="text" id="tag-name" data-i18n-placeholder="modal.tag.namePlaceholder"/>
                 <span data-i18n="modal.tag.parentName"></span>
-                <div id="parent-tag-search-container">
+                <div class="tag-modal-search-container">
                     <input type="text" id="parent-name" data-i18n-placeholder="modal.tag.parentNamePlaceholder">
-                    <ul id="parent-name-suggestions" class="suggestions-container hidden"></ul>
+                    <ul id="parent-suggestions" class="tag-modal-suggestions-container hidden"></ul>
                 </div>
                 <div id="parent-tag"></div>
-                <button id="clear-parent-tag" data-i18n="modal.tag.parentClear"></button>     
+                <span data-i18n="modal.tag.relatedTags"></span>
+                <div class="tag-modal-search-container">
+                    <input type="text" id="related-tag-name" data-i18n-placeholder="modal.tag.relatedTagsPlaceholder">
+                    <ul id="related-tag-suggestions" class="tag-modal-suggestions-container hidden"></ul>
+                </div>
+                <div id="related-tags"></div>
                 <span data-i18n="modal.tag.bgColor"></span>
                 <input type="color" id="color">
                 <span data-i18n="modal.tag.textColor"></span>

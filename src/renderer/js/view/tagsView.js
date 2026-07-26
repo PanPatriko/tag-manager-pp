@@ -51,6 +51,7 @@ export const tagsView = {
         const div = document.createElement('div');
         hierarchy.forEach((tag, index) => {
             const tagSpan = document.createElement('span');
+            tagSpan.className = 'tag-label';
             tagSpan.style.backgroundColor = tag.color;
             tagSpan.style.color = tag.textColor;
             tagSpan.textContent = tag.name;
@@ -58,7 +59,8 @@ export const tagsView = {
 
             if (index < hierarchy.length - 1) {
                 const separator = document.createElement('span');
-                separator.textContent = ' > ';
+                separator.textContent = '>';
+                separator.className = 'tag-separator';
                 div.appendChild(separator);
             }
         });

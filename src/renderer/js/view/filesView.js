@@ -35,6 +35,14 @@ export const filesView = {
         return Array.from(document.querySelectorAll('.file-container'));
     },
 
+    findFileContainer(file) {
+        if (file.id) {
+            return this.findFileContainerById(file.id);
+        } else {
+            return this.findFileContainerByPath(file.path);
+        }
+    },
+
     findFileContainerById(id) {
         return document.querySelector(`.file-container[data-id="${id}"]`);
     },
@@ -99,8 +107,8 @@ export const filesView = {
 
     updateFileElementThumbnail(file, options = {}) {
         const { thumbnailSrc = '', fullSize = false, missing = false } = options;
-
-        const container = this.findFileContainerByPath(file.path);
+        
+        const container = this.findFileContainer(file);
         if (!container) return;
 
         const thumbnail = container.querySelector('.file-thumbnail');

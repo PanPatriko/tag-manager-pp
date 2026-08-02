@@ -240,7 +240,11 @@ async function handleFileNameSave() {
             const errMsg = result?.error ?? 'Unknown';
             await filePreviewController.renderFilePreview(current);
             previewPageController.sendPostMessage('update-preview', { file: current });
-            showPopup(i18nModel.t('alert.changeFileNameErr') + errMsg, 'error');
+            if (result?.fileExists) {
+                showPopup(i18nModel.t('alert.changeFileNameExists'), 'error');
+            } else {
+                showPopup(i18nModel.t('alert.changeFileNameErr') + errMsg, 'error');
+            }
             return;
         }
 

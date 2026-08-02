@@ -62,10 +62,22 @@ ipcMain.handle('dbfiles:delete-file', async (event, fileId) => {
 
 ipcMain.handle('dbfiles:update-file-name', async (event, fileId, newFileName, oldFilePath) => {
   const newFilePath = path.join(path.dirname(oldFilePath), newFileName);
+
   try {
+    if (oldFilePath !== newFilePath) {
+      try {
+        await fs.promises.access(newFilePath);
+        return { success: false, fileExists: true };
+      } catch (accessError) {
+        if (accessError.code !== 'ENOENT') {
+          throw accessError;
+        }
+      }
+    }
+
     await fs.promises.rename(oldFilePath, newFilePath);
     if (fileId != null) {
-      await updateFileName({ name: newFileName, path: newFilePath, id: fileId })
+      await updateFileName({ name: newFileName, path: newFilePath, id: fileId });
     }
     return { success: true, newFilePath };
   } catch (error) {

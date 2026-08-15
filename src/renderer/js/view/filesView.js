@@ -37,10 +37,12 @@ export const filesView = {
 
     findFileContainer(file) {
         if (file.id) {
-            return this.findFileContainerById(file.id);
-        } else {
-            return this.findFileContainerByPath(file.path);
+            const containerById = this.findFileContainerById(file.id);
+            if (containerById) {
+                return containerById;
+            }
         }
+        return this.findFileContainerByPath(file.path);
     },
 
     findFileContainerById(id) {

@@ -1,5 +1,6 @@
 const ffmpeg = require('fluent-ffmpeg');
 const ffmpegInstaller = require('@ffmpeg-installer/ffmpeg');
+const fs = require('fs');
 const fsp = require('fs').promises;
 const sharp = require('sharp');
 const path = require('path');
@@ -40,7 +41,7 @@ async function clearThumbnailCache() {
     }
 }
 
-async function generateOrGetThumbnail(file, generateIfMissing = true) {
+async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true) {
     await ensureThumbnailDir();
 
     // directory
@@ -50,8 +51,17 @@ async function generateOrGetThumbnail(file, generateIfMissing = true) {
 
     // missing file
     try {
-        await fsp.access(file.path);    
+        await fsp.access(file.path);
     } catch {
+        return { thumbnailSrc: 'images/cross.png', fullSize: false, missing: true };
+    }
+
+    const stat = await fs.promises.stat(file.path);
+    // metadata mismatch
+    if (file.size !== stat.size &&
+        file.last_modified !== stat.mtimeMs
+    ) {
+        console.warn(`File metadata mismatch for ${file.path}. Expected size: ${file.size}, Actual size: ${stat.size}. Expected mtime: ${file.last_modified}, Actual mtime: ${stat.mtimeMs}`);
         return { thumbnailSrc: 'images/cross.png', fullSize: false, missing: true };
     }
 
@@ -131,6 +141,6 @@ async function generateOrGetThumbnail(file, generateIfMissing = true) {
 }
 
 module.exports = {
-    generateOrGetThumbnail,
+    getOrCreateThumbnailWithFileCheck,
     clearThumbnailCache
 };

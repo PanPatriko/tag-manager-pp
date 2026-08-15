@@ -57,7 +57,7 @@ contextBridge.exposeInMainWorld('api', {
     locateMissingByFingerprint: (fingerprints, path) => ipcRenderer.invoke('files:locateMissingByFingerprint', fingerprints, path),
     getDirectoryHierarchy: (path) => ipcRenderer.invoke('files:getDirectoryHierarchy', path),
     getDirectoryParent: (path) => ipcRenderer.invoke('files:getDirectoryParent', path),
-    generateOrGetThumbnail: (file, generateIfMissing) => ipcRenderer.invoke('files:generateOrGetThumbnail', file, generateIfMissing),
+    getOrCreateThumbnailWithFileCheck: (file, generateIfMissing) => ipcRenderer.invoke('files:getOrCreateThumbnailWithFileCheck', file, generateIfMissing),
     clearThumbnailCache: () => ipcRenderer.invoke('files:clearThumbnailCache'),
     on: (channel, callback) => {
         // Optional: whitelist allowed channels for security

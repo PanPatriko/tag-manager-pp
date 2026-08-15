@@ -104,14 +104,8 @@ async function onFindFilesClick() {
         return;
     }
 
-    const missingFiles = (
-        await Promise.all(
-            filesModel.files.map(async (file) => {
-                const exists = await window.api.fileExists(file.path);
-                return exists ? null : file;
-            })
-        )
-    ).filter(Boolean);
+    const missingFiles = filesModel.files.filter(file => file.isMissing);
+    console.log('Missing files:', missingFiles);
 
     if (missingFiles.length === 0) {
         showPopup(i18nModel.t('alert.noMissingFiles'), 'info');

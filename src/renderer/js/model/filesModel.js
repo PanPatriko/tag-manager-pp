@@ -88,11 +88,8 @@ export const filesModel = {
     selectPageFiles() {
         const currentFiles = paginationModel.getCurrentPageFiles();
 
-        currentFiles.forEach(pageFile => {
-            const file = files.find(f => f.path === pageFile.path);
-            if (file) {
-                file.selected = true;
-            }
+        currentFiles.forEach(file => {
+            file.selected = true;
         });
     },
 

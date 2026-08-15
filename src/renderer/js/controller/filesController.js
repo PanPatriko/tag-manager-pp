@@ -181,7 +181,7 @@ export const filesController = {
             });
         };
 
-        await generateThumbnails(currentFiles);
+        await ensureThumbnailsAndMetadataForFiles(currentFiles);
     },
 }
 
@@ -196,7 +196,7 @@ async function enrichFileMetadata(file, pathIndex) {
     Object.assign(file, enrichedFile);  
 }
 
-async function generateThumbnails(files) {
+async function ensureThumbnailsAndMetadataForFiles(files) {
     const signal = displayAbortController.signal;
     const pathIndex = new Map();
 
@@ -217,7 +217,10 @@ async function generateThumbnails(files) {
             await enrichFileMetadata(file, pathIndex);  
         }
 
-        const { thumbnailSrc, fullSize, missing } = await window.api.generateOrGetThumbnail(file, settingsModel.thumbGen);
+        const { thumbnailSrc, fullSize, missing } = await window.api.getOrCreateThumbnailWithFileCheck(file, settingsModel.thumbGen);
+
+        file.isMissing = missing;
+
         filesView.updateFileElementThumbnail(file, {
             thumbnailSrc,
             fullSize,

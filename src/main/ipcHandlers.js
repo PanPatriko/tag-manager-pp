@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const { getDirectoryHierarchy, getDirectoryParent, locateMissingFiles, getFilesInPath, enrichFileWithMetadata } = require('./utils/files.js');
-const { generateOrGetThumbnail, clearThumbnailCache } = require('./utils/thumbnail.js');
+const { getOrCreateThumbnailWithFileCheck, clearThumbnailCache } = require('./utils/thumbnail.js');
 const { getTags, getTagById, createTag, updateTag, deleteTag } = require('./db/tags.js');
 const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile } = require('./db/files.js');
 const { getFileTags, addFileTag, deleteFileTag } = require('./db/filetags.js');
@@ -239,9 +239,9 @@ ipcMain.handle('files:fileExists', async (event, filePath) => {
   }
 });
 
-ipcMain.handle('files:generateOrGetThumbnail', async (event, file, generateIfMissing) => {
+ipcMain.handle('files:getOrCreateThumbnailWithFileCheck', async (event, file, generateIfMissing) => {
   try {
-    return await generateOrGetThumbnail(file, generateIfMissing);
+    return await getOrCreateThumbnailWithFileCheck(file, generateIfMissing);
   } catch (error) {
     console.error(error);
     return null;

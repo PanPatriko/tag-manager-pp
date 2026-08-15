@@ -295,7 +295,7 @@ async function enrichFileWithMetadata(file, pathIndex) {
 
         if (
             dbFile &&
-            dbFile.size === stat.size &&
+            dbFile.size === fileSize &&
             dbFile.last_modified === mtimeMs &&
             dbFile.created_at === birthtimeMs
         ) {

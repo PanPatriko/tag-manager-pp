@@ -31,7 +31,7 @@ export const paginationModel = {
             start = 0;
             end = 0;
         } else {
-            start = (paginationModel.getCurrentPage() - 1) * settingsModel.maxFilesPerPage;
+            start = (currentPage - 1) * settingsModel.maxFilesPerPage;
             end = Math.min(start + settingsModel.maxFilesPerPage, filesModel.files.length);
         }
         return { start, end };

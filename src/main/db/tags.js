@@ -2,7 +2,7 @@ const db = require('../database.js');
 
 async function getTags() {
     return new Promise((resolve, reject) => {
-        db.all('SELECT * FROM tags', [], (err, rows) => {
+        db.all('SELECT * FROM tags order by name', [], (err, rows) => {
             if (err) {
                 reject(err);
             } else {

@@ -23,8 +23,8 @@ ipcMain.handle('dbtags:create-tag', async (event, tagData) => {
   return await createTag(tagData);
 });
 
-ipcMain.handle('dbtags:update-tag', async (event, id, tagData) => {
-  return await updateTag(id, tagData);
+ipcMain.handle('dbtags:update-tag', async (event, tagData) => {
+  return await updateTag(tagData);
 });
 
 ipcMain.handle('dbtags:delete-tag', async (event, id) => {

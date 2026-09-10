@@ -13,6 +13,14 @@ export const tagsView = {
         return tag.dataset.id;
     },
 
+    getClosestTagItem(target) {
+        return target.closest('.tag-label');
+    },
+
+    getClosestParentLi(target) {
+        return target.closest('.parent-li');
+    },
+
     expandTagItem(tag) {
         return tag.classList.toggle('expanded');
     },
@@ -111,10 +119,30 @@ export const tagsView = {
                     }
                 });
 
+                if (container.id === 'tags-container') { 
+                    span.draggable = true;
+
+                    span.addEventListener("dragstart", (e) => {
+                        e.dataTransfer.setData("text/plain", tag.id);
+                        span.classList.add('tag-dragging');
+                        container.classList.add('tag-drag-over');
+                        container.querySelectorAll('.parent-li.expanded')
+                            .forEach(element => element.classList.add('tag-drag-over'));
+                    });
+
+                    span.addEventListener("dragend", (e) => {
+                        span.classList.remove('tag-dragging', "tag-drag-over-span");
+                        container.classList.remove('tag-drag-over');
+                        container.querySelectorAll('.parent-li')
+                            .forEach(element => element.classList.remove('tag-drag-over'));
+                    });
+                }
+
                 if (tag.children && tag.children.length > 0) {
                     const childrenUl = createTagList(tag.children);
                     childrenUl.style.display = childrenInitiallyVisible ? "block" : "none";
                     li.classList.add("parent-li");
+                    li.dataset.id = tag.id;
                     if (childrenInitiallyVisible) li.classList.add("expanded");
                     li.appendChild(childrenUl);
                 }
@@ -140,7 +168,26 @@ export const tagsView = {
 
     onFileTagsContainerClick(handler) {
         this.fileTagsContainer.addEventListener('click', (e) => handler(e));
-    }
+    },
+
+    onTagContainerDrop(handler) {
+
+        this.tagsContainer.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            this.getClosestTagItem(e.target)?.classList.add('tag-drag-over-span');
+        });
+
+        this.tagsContainer.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            this.getClosestTagItem(e.target)?.classList.remove('tag-drag-over-span');
+        });
+
+        this.tagsContainer.addEventListener('drop', (e) => {
+            e.preventDefault();
+            this.getClosestTagItem(e.target)?.classList.remove('tag-drag-over-span');
+            handler(e);
+        });
+    },
 }
 
 export const TagClass = Object.freeze({

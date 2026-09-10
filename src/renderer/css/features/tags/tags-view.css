@@ -2,6 +2,14 @@
    TAGS VIEW STYLES
    ======================================== */
 
+#tags-container:not(.tag-drag-over) {
+    border: solid 2px transparent;
+}
+
+.tags-view {
+    transition: border var(--transition-normal) ease;
+}
+
 .tags-view ul {
     margin: 2px 5px 2px 5px;
 }
@@ -14,29 +22,28 @@
 }
 
 .parent-li {
-    margin: 1px !important;
     padding: 2px;
     transition: border var(--transition-normal) ease;
 }
 
-body.light-theme .parent-li {
+body.light-theme .parent-li:not(.expanded) {
     border: solid 2px rgba(0, 128, 255, 1);
 }
 
-body.dark-theme .parent-li {
+body.dark-theme .parent-li:not(.expanded) {
     border: solid 2px rgb(255, 128, 0);
 }
 
-.parent-li.expanded {
-    border: solid 2px transparent !important;
+.parent-li.expanded:not(.tag-drag-over) {
+    border: solid 2px transparent;
 }
 
-body.light-theme .parent-li.expanded:hover {
-    border: solid 2px rgba(0, 128, 255, 1) !important;
+body.light-theme .parent-li.expanded:hover:not(.tag-drag-over) {
+    border: solid 2px rgb(0, 128, 255);
 }
 
-body.dark-theme .parent-li.expanded:hover {
-    border: solid 2px rgb(255, 128, 0) !important;
+body.dark-theme .parent-li.expanded:hover:not(.tag-drag-over) {
+    border: solid 2px rgb(255, 128, 0);
 }
 
 .tag-label {
@@ -47,6 +54,22 @@ body.dark-theme .parent-li.expanded:hover {
     font-weight: bold;
     text-align: center;
     transition: transform var(--transition-normal) ease;
+}
+
+.tag-drag-over-span {
+    opacity: 0.3;
+}
+
+body.light-theme .tag-drag-over {
+    border: 2px dashed rgb(0, 128, 255);
+}
+
+body.dark-theme .tag-drag-over {
+    border: 2px dashed rgb(255, 128, 0);
+}
+
+.tag-dragging {
+    opacity: 0.2;
 }
 
 .tag-label:hover {

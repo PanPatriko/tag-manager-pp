@@ -129,7 +129,7 @@ async function saveTag() {
 }
 
 function handleParentTagSelection(tag, hierarchy) {
-    if (!tagsModel.isAllowedParentTag(tag)) {
+    if (!tagsModel.isAllowedParentTag(modalModel.tagToEdit, tag)) {
         showPopup(i18nModel.t('alert.notAllowedParentTag'), 'warning');
         return;
     }

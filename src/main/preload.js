@@ -7,7 +7,7 @@ contextBridge.exposeInMainWorld('api', {
     getTags: () => ipcRenderer.invoke('dbtags:get-tags'),
     getTagById: (id) => ipcRenderer.invoke('dbtags:get-tag-by-id', id),
     createTag: (tagData) => ipcRenderer.invoke('dbtags:create-tag', tagData),
-    updateTag: (id, tagData) => ipcRenderer.invoke('dbtags:update-tag', id, tagData),
+    updateTag: (tagData) => ipcRenderer.invoke('dbtags:update-tag', tagData),
     deleteTag: (id) => ipcRenderer.invoke('dbtags:delete-tag', id),
 
     // files.js

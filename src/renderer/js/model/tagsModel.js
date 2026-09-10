@@ -48,7 +48,7 @@ export const tagsModel = {
 
     async updateTag(id, name, parent_id, color, textcolor) {
         const tagData = { id, name, parent_id, color, textcolor };
-        await window.api.updateTag(id, tagData);
+        await window.api.updateTag(tagData);
         const index = tags.findIndex(tag => tag.id === id);
         if (index !== -1) {
             tags[index] = new Tag(tagData);
@@ -94,13 +94,13 @@ export const tagsModel = {
         }
     },
 
-    isAllowedParentTag(tag) { 
-        return !this.isDescendantTag(modalModel.tagToEdit, tag) &&
-            modalModel.tagToEdit?.id !== tag.id
+    isAllowedParentTag(tag, parentTag) { 
+        return !this.isDescendantTag(tag, parentTag) &&
+            parentTag.id !== tag?.id;
     },
 
     filterAllowedParentTags(tags) {
-        return tags.filter(tag => this.isAllowedParentTag(tag));
+        return tags.filter(tag => this.isAllowedParentTag(modalModel.tagToEdit, tag));
     },
     
     buildTagHierarchy(tags = null) {

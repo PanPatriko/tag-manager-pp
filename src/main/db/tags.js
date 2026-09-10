@@ -41,8 +41,8 @@ async function createTag(tagData) {
     });
 }
 
-async function updateTag(id, tagData) {
-    const { name, parent_id, color, textcolor } = tagData;
+async function updateTag(tagData) {
+    const { id, name, parent_id, color, textcolor } = tagData;
     return new Promise((resolve, reject) => {
         db.run(
             'UPDATE tags SET name = ?, parent_id = ?, color = ?, textcolor = ? WHERE id = ?',

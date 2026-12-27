@@ -120,6 +120,7 @@ export const tagsModalView = {
         tagDiv.dataset.id = tag.id
         tagDiv.className = 'tag';
         tagDiv.textContent = tag.name;
+        tagDiv.title = tagsView.renderTagHierarchyString(tag.hierarchy);
 
         tagDiv.style.color = tag.textColor;
         tagDiv.style.backgroundColor = tag.color;

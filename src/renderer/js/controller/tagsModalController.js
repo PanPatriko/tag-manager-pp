@@ -143,6 +143,7 @@ function handleParentTagSelection(tag, hierarchy) {
 function handleRelatedTagSelection(tag) {
     if (modalModel.canAddRelatedTag(tag.id)) {
         modalModel.addRelatedTagId(tag.id)
+        tag.hierarchy = tagsModel.buildSingleTagHierarchy(tag);
         tagsModalView.addRelatedTag(tag);
     }
     tagsModalView.clearRelatedTagName();
@@ -230,6 +231,10 @@ async function openTagModal({ mode, tag = null, parentTag = null }) {
         relatedTags = await tagsModel.getRelatedTags(tag.id);
         relatedTags.forEach(tag => modalModel.addRelatedTagId(tag.id));
     }
+
+    relatedTags.forEach(tag => {
+        tag.hierarchy = tagsModel.buildSingleTagHierarchy(tag);
+    });
 
     const tagModalState = new TagModalState({ title, tagName, tagColor, tagTextColor, tagHierarchy, relatedTags });
     tagsModalView.openModal(tagModalState);

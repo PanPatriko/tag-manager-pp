@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const { getDirectoryHierarchy, getDirectoryParent, locateMissingFiles, getFilesInPath, enrichFileWithMetadata } = require('./utils/files.js');
-const { getOrCreateThumbnailWithFileCheck, clearThumbnailCache } = require('./utils/thumbnail.js');
+const { getOrCreateThumbnail, clearThumbnailCache } = require('./utils/thumbnail.js');
 const { getTags, getTagById, createTag, updateTag, deleteTag } = require('./db/tags.js');
 const { getFiles, getFileById, getFileByPath, getAllFilesInDirectory, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile } = require('./db/files.js');
 const { getFileTags, addFileTag, deleteFileTag } = require('./db/filetags.js');
@@ -60,7 +60,9 @@ ipcMain.handle('dbfiles:delete-file', async (event, fileId) => {
   return await deleteFile(fileId);
 });
 
-ipcMain.handle('dbfiles:update-file-name', async (event, fileId, newFileName, oldFilePath) => {
+ipcMain.handle('dbfiles:update-file-name', async (event, file, newFileName) => {
+  const oldFilePath = file.path;
+  const fileId = file.id;
   const newFilePath = path.join(path.dirname(oldFilePath), newFileName);
 
   try {
@@ -76,7 +78,8 @@ ipcMain.handle('dbfiles:update-file-name', async (event, fileId, newFileName, ol
     }
 
     await fs.promises.rename(oldFilePath, newFilePath);
-    if (fileId != null) {
+
+    if (fileId != null && file.isDuplicate === false) { // Only update the database if the file is not a duplicate
       await updateFileName({ name: newFileName, path: newFilePath, id: fileId });
     }
     return { success: true, newFilePath };
@@ -239,9 +242,9 @@ ipcMain.handle('files:fileExists', async (event, filePath) => {
   }
 });
 
-ipcMain.handle('files:getOrCreateThumbnailWithFileCheck', async (event, file, generateIfMissing) => {
+ipcMain.handle('files:getOrCreateThumbnail', async (event, file, generateIfMissing) => {
   try {
-    return await getOrCreateThumbnailWithFileCheck(file, generateIfMissing);
+    return await getOrCreateThumbnail(file, generateIfMissing);
   } catch (error) {
     console.error(error);
     return null;

@@ -221,9 +221,7 @@ async function handleFileNameSave() {
     if (!current) return;
 
     const newFileName = filePreviewView.getFileNameValue().trim();
-    const fileId = current.id;
     const oldFilePath = current.path;
-    const fileEntry = filesModel.getFileByPath(oldFilePath);
 
     try {
         filePreviewController.releasePreviewResources();
@@ -234,7 +232,7 @@ async function handleFileNameSave() {
         await new Promise(resolve => setTimeout(resolve, 50));
 
         // choose API once
-        const result = await window.api.updateFileName(fileId, newFileName, oldFilePath)
+        const result = await window.api.updateFileName(current, newFileName)
 
         if (!result || !result.success) {
             const errMsg = result?.error ?? 'Unknown';
@@ -255,18 +253,12 @@ async function handleFileNameSave() {
         filePreviewView.setFilePathValue(newPath);
         filePreviewView.hideFileNameSaveButton();
 
-        // update in-memory filesModel entry if present
-        if (fileEntry) {
-            fileEntry.name = newFileName;
-            fileEntry.path = newPath;
-        }
-
         await filePreviewController.renderFileInfo(current);
         await filePreviewController.renderFilePreview(current);
         previewPageController.sendPostMessage('update-preview', { file: current });
 
         // refresh preview info and file list UI
-        filesController.displayFiles();
+        await filesController.displayFilesWithSort();
     } catch (err) {
         await filePreviewController.renderFilePreview(current);
         previewPageController.sendPostMessage('update-preview', { file: current });

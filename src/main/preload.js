@@ -17,7 +17,7 @@ contextBridge.exposeInMainWorld('api', {
     getAllFilesInDirectory: (directoryPath) => ipcRenderer.invoke('dbfiles:get-all-files-in-directory', directoryPath),
     addFile: (file) => ipcRenderer.invoke('dbfiles:add-file', file),
     searchFiles: (andTags, orTags, notTags) => ipcRenderer.invoke('dbfiles:search-files', andTags, orTags, notTags),
-    updateFileName: (fileId, newFileName, oldFilePath) => ipcRenderer.invoke('dbfiles:update-file-name', fileId, newFileName, oldFilePath),
+    updateFileName: (file, newFileName) => ipcRenderer.invoke('dbfiles:update-file-name', file, newFileName),
     updateFileDesc: (fileId, fileDesc) => ipcRenderer.invoke('dbfiles:update-file-desc', fileId, fileDesc),
     deleteFileById: (id) => ipcRenderer.invoke('dbfiles:delete-file', id),
 
@@ -57,7 +57,7 @@ contextBridge.exposeInMainWorld('api', {
     locateMissingByFingerprint: (fingerprints, path) => ipcRenderer.invoke('files:locateMissingByFingerprint', fingerprints, path),
     getDirectoryHierarchy: (path) => ipcRenderer.invoke('files:getDirectoryHierarchy', path),
     getDirectoryParent: (path) => ipcRenderer.invoke('files:getDirectoryParent', path),
-    getOrCreateThumbnailWithFileCheck: (file, generateIfMissing) => ipcRenderer.invoke('files:getOrCreateThumbnailWithFileCheck', file, generateIfMissing),
+    getOrCreateThumbnail: (file, generateIfMissing) => ipcRenderer.invoke('files:getOrCreateThumbnail', file, generateIfMissing),
     clearThumbnailCache: () => ipcRenderer.invoke('files:clearThumbnailCache'),
     on: (channel, callback) => {
         // Optional: whitelist allowed channels for security

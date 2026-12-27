@@ -14,9 +14,10 @@ export const filesView = {
     },
 
     removeIdFromContainer(id) {
-        const container = this.findFileContainerById(id);
-        if (!container) return;
-        container.dataset.id = null;
+        const containers = this.findAllFileContainersById(id);
+        containers.forEach(container => {
+            container.dataset.id = '';
+        });
     },
 
     selectAllFiles() {
@@ -35,18 +36,12 @@ export const filesView = {
         return Array.from(document.querySelectorAll('.file-container'));
     },
 
-    findFileContainer(file) {
-        if (file.id) {
-            const containerById = this.findFileContainerById(file.id);
-            if (containerById) {
-                return containerById;
-            }
-        }
-        return this.findFileContainerByPath(file.path);
-    },
-
     findFileContainerById(id) {
         return document.querySelector(`.file-container[data-id="${id}"]`);
+    },
+
+    findAllFileContainersById(id) {
+        return document.querySelectorAll(`.file-container[data-id="${id}"]`);
     },
 
     findFileContainerByPath(path) {
@@ -108,9 +103,9 @@ export const filesView = {
     },
 
     updateFileElementThumbnail(file, options = {}) {
-        const { thumbnailSrc = '', fullSize = false, missing = false } = options;
+        const { thumbnailSrc = '', fullSize = false } = options;
         
-        const container = this.findFileContainer(file);
+        const container = this.findFileContainerByPath(file.path);
         if (!container) return;
 
         const thumbnail = container.querySelector('.file-thumbnail');
@@ -127,7 +122,7 @@ export const filesView = {
             thumbnail.style.height = '75%';
         }
 
-        if (missing) {
+        if (file.isMissing || file.isDuplicate) {
             container.style.backgroundColor = 'pink';
         }
     },

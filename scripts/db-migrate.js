@@ -1,3 +1,5 @@
+// One-time migration script from version 1.3.0 to 2.0.0
+
 const fsp = require('fs').promises;
 const crypto = require('crypto');
 const sqlite3 = require('sqlite3').verbose();
@@ -5,8 +7,8 @@ const sqlite3 = require('sqlite3').verbose();
 // ────────────────────────────────────────────────
 //  CONFIGURATION
 // ────────────────────────────────────────────────
-const DB_PATH = 'C:\\Users\\pc\\AppData\\Roaming\\tag-manager-pp\\file_tags.db';           // ← change to your database path
-const BATCH_SIZE = 50;                    // process files in batches to avoid memory issues
+const DB_PATH = 'C:\\Users\\pc\\AppData\\Roaming\\tag-manager-pp\\file_tags.db'; // ← change to your database path
+const BATCH_SIZE = 50; // process files in batches to avoid memory issues
 
 // ────────────────────────────────────────────────
 //  Helpers

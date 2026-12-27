@@ -47,10 +47,10 @@ export const filesModel = {
 
     async deleteFile(id) {
         await window.api.deleteFileById(id);
-        files.find(file => file.id == id).id = null;
-        if (id == currentPreviewFile.id) {
-            currentPreviewFile.id = null;
-        }
+        files.forEach(file => {
+            if (file.id === id) {
+                file.id = null;
+            }});
     },
 
     getFileById(fileId) {

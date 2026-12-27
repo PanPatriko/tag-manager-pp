@@ -131,6 +131,23 @@ async function updateFileName(fileData) {
     });
 }
 
+async function updateFileMetadata(fileData) {
+    const { created_at, last_modified, id } = fileData;
+    return new Promise((resolve, reject) => {
+        db.run(
+            'UPDATE files SET created_at = ?, last_modified = ? WHERE id = ?',
+            [created_at, last_modified, id],
+            function (err) {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve();
+                }
+            }
+        );
+    });
+}
+
 async function updateFileDesc(fileData) {
     const { id, desc } = fileData;
     return new Promise((resolve, reject) => {
@@ -247,4 +264,17 @@ async function searchFiles(andTags, orTags, notTags) {
     }
 }
 
-module.exports = { getFiles, getAllFilesInDirectory, getFileById, getFileByPath, getFileByFingerprint, findMissingFiles, searchFiles, addFile, updateFileName, updateFileDesc, deleteFile}
+module.exports = { 
+    getFiles, 
+    getAllFilesInDirectory,
+    getFileById, 
+    getFileByPath, 
+    getFileByFingerprint, 
+    findMissingFiles, 
+    searchFiles, 
+    addFile, 
+    updateFileName, 
+    updateFileMetadata, 
+    updateFileDesc, 
+    deleteFile
+};

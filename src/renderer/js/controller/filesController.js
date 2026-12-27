@@ -32,13 +32,7 @@ export const filesController = {
             
             filesModel.setSortBy(value);
 
-            filesView.showLoadingBar();
-            await filesModel.sortFiles({
-                onProgress: ({ progress }) => filesView.updateLoadingBar(progress)
-            });
-            filesView.hideLoadingBar();
-
-            await this.displayFiles();
+            await this.displayFilesWithSort();
         });
 
         filesView.onSortOrderChange(async (value) => {
@@ -46,13 +40,7 @@ export const filesController = {
 
             filesModel.setSortOrder(value);
 
-            filesView.showLoadingBar();
-            await filesModel.sortFiles({
-                onProgress: ({ progress }) => filesView.updateLoadingBar(progress)
-            });
-            filesView.hideLoadingBar();
-
-            await this.displayFiles();
+            await this.displayFilesWithSort();
         });
 
         filesView.onPanelClick(async (event) => {
@@ -145,6 +133,10 @@ export const filesController = {
         filesModel.enrichFilesFlag = true;
         filesModel.files = dirFiles;
 
+        await this.displayFilesWithSort();
+    },
+
+    async displayFilesWithSort() {
         filesView.showLoadingBar();
         await filesModel.sortFiles({
             onProgress: ({ progress }) => filesView.updateLoadingBar(progress)
@@ -185,17 +177,6 @@ export const filesController = {
     },
 }
 
-async function enrichFileMetadata(file, pathIndex) {
-
-    // Skip files that already have a fingerprint (metadata) to avoid unnecessary processing
-    if (file.fingerprint !== null) {
-        return;
-    }
-
-    const enrichedFile = await window.api.enrichFileWithMetadata(file, pathIndex);
-    Object.assign(file, enrichedFile);  
-}
-
 async function ensureThumbnailsAndMetadataForFiles(files) {
     const signal = displayAbortController.signal;
     const pathIndex = new Map();
@@ -213,18 +194,14 @@ async function ensureThumbnailsAndMetadataForFiles(files) {
             return;
         }
 
-        if (filesModel.enrichFilesFlag) {
-            await enrichFileMetadata(file, pathIndex);  
-        }
-
-        const { thumbnailSrc, fullSize, missing } = await window.api.getOrCreateThumbnailWithFileCheck(file, settingsModel.thumbGen);
-
-        file.isMissing = missing;
+        const enrichedFile = await window.api.enrichFileWithMetadata(file, pathIndex);
+        Object.assign(file, enrichedFile);  
+        
+        const { thumbnailSrc, fullSize } = await window.api.getOrCreateThumbnail(file, settingsModel.thumbGen);
 
         filesView.updateFileElementThumbnail(file, {
             thumbnailSrc,
             fullSize,
-            missing
         });
     }
 }

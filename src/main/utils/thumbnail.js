@@ -41,28 +41,17 @@ async function clearThumbnailCache() {
     }
 }
 
-async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true) {
+async function getOrCreateThumbnail(file, generateIfMissing = true) {
     await ensureThumbnailDir();
 
     // directory
     if (file.isDirectory) {
-        return { thumbnailSrc: 'images/folder-256.png', fullSize: false, missing: false };
+        return { thumbnailSrc: 'images/folder-256.png', fullSize: false };
     }
 
     // missing file
-    try {
-        await fsp.access(file.path);
-    } catch {
-        return { thumbnailSrc: 'images/cross.png', fullSize: false, missing: true };
-    }
-
-    const stat = await fs.promises.stat(file.path);
-    // metadata mismatch
-    if (file.size !== stat.size &&
-        file.last_modified !== stat.mtimeMs
-    ) {
-        console.warn(`File metadata mismatch for ${file.path}. Expected size: ${file.size}, Actual size: ${stat.size}. Expected mtime: ${file.last_modified}, Actual mtime: ${stat.mtimeMs}`);
-        return { thumbnailSrc: 'images/cross.png', fullSize: false, missing: true };
+    if (file.isMissing) {
+        return { thumbnailSrc: 'images/cross.png', fullSize: false };
     }
 
     const filePath = file.path;
@@ -74,7 +63,7 @@ async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true)
 
     if (!isImage && !isVideo) {
         console.warn(`Thumbnail: unsupported type → ${extension}`);
-        return { thumbnailSrc: 'images/file-256.png', fullSize: false, missing: false };
+        return { thumbnailSrc: 'images/file-256.png', fullSize: false };
     }
 
     // Decide output format – jpeg is most compatible; webp is smaller/faster
@@ -85,13 +74,13 @@ async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true)
     // 3. Already exists → just return path (fast path!)
     try {
         await fsp.access(thumbnailPath);
-        return { thumbnailSrc: thumbnailPath, fullSize: true, missing: false };
+        return { thumbnailSrc: thumbnailPath, fullSize: true };
     } catch {
         // doesn't exist → we need to generate it
     }
 
     if (!generateIfMissing) {
-        return { thumbnailSrc: 'images/file-256.png', fullSize: false, missing: false };
+        return { thumbnailSrc: 'images/file-256.png', fullSize: false };
     }
 
     // ────────────────────────────────────────────────
@@ -133,7 +122,7 @@ async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true)
         }
 
         // Success → return path
-        return { thumbnailSrc: thumbnailPath, fullSize: true, missing: false };
+        return { thumbnailSrc: thumbnailPath, fullSize: true };
     } catch (err) {
         console.error(`Failed to generate thumbnail for ${filePath}`, err);
         return null;
@@ -141,6 +130,6 @@ async function getOrCreateThumbnailWithFileCheck(file, generateIfMissing = true)
 }
 
 module.exports = {
-    getOrCreateThumbnailWithFileCheck,
+    getOrCreateThumbnail,
     clearThumbnailCache
 };

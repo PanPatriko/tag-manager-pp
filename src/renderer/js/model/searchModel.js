@@ -16,6 +16,7 @@ export const searchModel = {
         const files = await window.api.searchFiles(andTags, orTags, notTags);
         for (const file of files) {
             file.isDirectory = file.is_directory === 1; // Convert to boolean
+            file.isDuplicate = false; // Initialize isDuplicate property, searched files are not duplicates by default
         }
         filesModel.enrichFilesFlag = false;
         filesModel.files = files;

@@ -3,7 +3,7 @@ const fs = require('fs')
 const fsp = require('fs').promises;
 const path = require('path');
 
-const { findMissingFiles, getFileByFingerprint, updateFileName, getFileByPath } = require('../db/files.js');
+const { findMissingFiles, getFileByFingerprint, updateFileName, updateFileMetadata, getFileByPath, addFile } = require('../db/files.js');
 
 const SCAN_CONCURRENCY = 4;
 
@@ -213,7 +213,7 @@ async function processFile(filePath, indexes) {
         }
 
         // Multiple candidates -> need fingerprint
-        if (candidates.length > 1) {
+        if (sizeSet.has(stat.size)) {
             const fingerprint = await getFastFileFingerprint(filePath, stat);
             const match = candidates.find(c => c.fingerprint === fingerprint);
 
@@ -271,74 +271,109 @@ async function getFilesInPath(directoryPath) {
     }
 }
 
-async function enrichFileWithMetadata(file, pathIndex) {
+async function enrichFileWithMetadata(file, pathIndex) { 
 
-    if (file.fingerprint !== null) {
-        // Already enriched
+    // missing file
+    try {
+        await fsp.access(file.path);
+    } catch {
+        file.isMissing = true;
         return file;
     }
 
+    const name = file.name;
     const path = file.path;
     const isDirectory = file.isDirectory;
 
     try {
-
         const stat = await fs.promises.stat(path);
-        let dbFile = pathIndex.get(path); // Use index for faster lookup
 
-        const fileSize = stat.size;
-        const mtimeMs = Math.floor(stat.mtimeMs);
-        const birthtimeMs =
+        // size mismatch
+        if (file.size && file.size !== stat.size) {
+            console.warn(`File size mismatch for ${file.path}. Expected size: ${file.size}, Actual size: ${stat.size}.`);
+            file.isMissing = true;
+            return file;
+        }
+
+        const size = stat.size;
+        const last_modified = Math.floor(stat.mtimeMs);
+        const created_at =
             stat.birthtimeMs && !isNaN(stat.birthtimeMs)
                 ? Math.floor(stat.birthtimeMs)
                 : null;
 
-        if (
-            dbFile &&
-            dbFile.size === fileSize &&
-            dbFile.last_modified === mtimeMs &&
-            dbFile.created_at === birthtimeMs
-        ) {
+        // Already enriched, check if created_at and last_modified match the current file's metadata. If not, update and return.
+        if (file.fingerprint !== null) {
+            
+            if (file.last_modified === last_modified && 
+                file.created_at === created_at
+            ) {
+                console.log(`File ${file.path} is already enriched and metadata matches. No update needed.`);
+                return file; // No changes needed
+            } else if (file.id !== null) {
+                // Update the file's metadata in the database
+                await updateFileMetadata({
+                    id: file.id,
+                    created_at,
+                    last_modified
+                });
+            }
+
             return {
-                id: dbFile.id,
-                name: file.name,
-                path,
-                isDirectory,
-                size: fileSize,
-                fingerprint: dbFile.fingerprint,
-                created_at: birthtimeMs,
-                last_modified: mtimeMs,
-                description: dbFile.description
+                ...file,
+                last_modified,
+                created_at
             };
         }
 
-        const fingerprint = isDirectory ? null : await getFastFileFingerprint(path, stat);
-        dbFile = isDirectory ? await getFileByPath(path) : await getFileByFingerprint(fingerprint);
+        // Use index for faster lookup
+        const indexFile = pathIndex.get(path);
+
+        if (
+            indexFile &&
+            indexFile.size === size &&
+            indexFile.last_modified === last_modified
+        ) {
+            console.log(`File ${path} found in index. Using indexed metadata.`);
+            return {
+                id: indexFile.id,
+                name,
+                path,
+                isDirectory,
+                size,
+                fingerprint: indexFile.fingerprint,
+                created_at,
+                last_modified,
+                description: indexFile.description,
+                isDuplicate: false
+            };
+        }
+
+        const fingerprint = isDirectory 
+            ? null 
+            : await getFastFileFingerprint(path, stat);
+        const dbFile = isDirectory 
+            ? await getFileByPath(path) 
+            : await getFileByFingerprint(fingerprint);
+        const isDuplicate = Boolean(dbFile && dbFile.path !== path);
 
         if (dbFile) {
-            return {
-                id: dbFile.id,
-                name: file.name,
-                path,
-                isDirectory,
-                size: fileSize,
-                fingerprint,
-                created_at: birthtimeMs,
-                last_modified: mtimeMs,
-                description: dbFile.description
-            };
+            console.log(`File ${path} found in database. Using database metadata.`);
+        } else {
+            console.log(`File ${path} not found in database. Enriching with new metadata.`);
         }
-        
+
         return {
-            id: null,
-            name: file.name,
+            id: dbFile?.id ?? null,
+            name,
             path,
             isDirectory,
-            size: fileSize,
+            size,
             fingerprint,
-            created_at: birthtimeMs,
-            last_modified: mtimeMs,
-            description: null
+            created_at,
+            last_modified,
+            description: dbFile?.description ?? null,
+            isDuplicate
         };
 
     } catch (err) {
@@ -347,14 +382,15 @@ async function enrichFileWithMetadata(file, pathIndex) {
 
         return {
             id: null,
-            name: file.name,
+            name,
             path,
             isDirectory,
             size: null,
             fingerprint: null,
             created_at: null,
             last_modified: null,
-            description: null
+            description: null,
+            isDuplicate: false
         };
     }
 }
@@ -364,13 +400,11 @@ async function getFastFileFingerprint(filePath, stat = null, algorithm = 'sha256
     const hash = crypto.createHash(algorithm);
     const sampleSize = 64 * 1024;
     const size = fileStat.size ?? 0;
-    const mtimeMs = Math.floor(fileStat.mtimeMs ?? 0);
     const fd = await fsp.open(filePath, 'r');
 
     try {
         hash.update(String(size));
         hash.update(':');
-        hash.update(String(mtimeMs));
 
         if (size === 0) {
             return hash.digest('hex');
@@ -398,7 +432,7 @@ async function getFastFileFingerprint(filePath, stat = null, algorithm = 'sha256
             const { bytesRead } = await fd.read(buffer, 0, length, start);
             hash.update(buffer.subarray(0, bytesRead));
         }
-
+        
         return hash.digest('hex');
     } finally {
         await fd.close();

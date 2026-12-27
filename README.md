@@ -9,7 +9,6 @@
 - [User Guide](#user-guide)
 - [Current Limitations](#current-limitations)
 - [Developer Guide](#developer-guide)
-- [Known Issues](#known-issues)
 - [Future Plans](#future-plans)
 
 ## Screenshots
@@ -166,6 +165,7 @@ tag-manager-pp/
 │       │   ├── base/             # Base styles
 │       │   ├── components/       # Component styles
 │       │   ├── features/         # Feature-specific styles
+│       │   ├── infoPage/         # Info page styles
 │       │   └── layout/           # Layout styles
 │       │   └── main.css          # Main CSS file
 │       ├── images/               # Application images and icons
@@ -173,14 +173,16 @@ tag-manager-pp/
 │       │   ├── controller/       # MVC controllers
 │       │   ├── model/            # MVC models
 │       │   ├── view/             # MVC views
+│       │   ├── infoPage.js       # Init script for info window
 │       │   ├── main.js           # Init script for main window
-│       │   ├── previewTab.js     # Init script for preview window
+│       │   ├── previewPage.js     # Init script for preview window
 │       │   ├── rendererEntry.js  # Entry for webpack build
 │       │   ├── showPopup.js      # SweetAlert2 pop-ups
 │       │   ├── utils.js          # Utility functions
 │       ├── locales/              # i18n translation files
 │       ├── index.html            # Main application HTML code
-│       ├── preview.html          # Preview tab HTML code
+│       ├── info.html             # Info page HTML code
+│       ├── preview.html          # Preview page HTML code
 ├── db-migrate.js                 # Migration script 1.3.0 -> 2.0.0
 ├── package.json                  # Dependencies and scripts
 ├── README.md                     # This file
@@ -202,9 +204,6 @@ Translations are located in `src/renderer/locales/`:
 
 Add new strings and use `i18nModel.t('key')` to retrieve translations.
 
-## Known Issues
-- A tag can be its own parent tag, which causes an error when searching for tags
-
 ## Future Plans
 - Big plans
   - [ ] React component migration
@@ -212,13 +211,16 @@ Add new strings and use `i18nModel.t('key')` to retrieve translations.
   - [ ] Intergration with local LLM, automatic file recognition and tagging
   - [ ] Background file scanner that automatically detects modified or moved files to ensure they retain their tags
   - [ ] Extension of the app with explorer functions such as creating, moving and copying files.
+  - [X] Related Tags - apply the tag and all related tags will be added automatically.
 - Minor topics
-  - [ ] Finding duplicates
+  - [X] Recognizing duplicates
+  - [ ] Searching for duplicates within the specified area
   - [ ] File preview for more file types (pdf, txt)
   - [ ] Customizable color themes (beyond day/night modes)
-  - [ ] Drag-And-Drop tag organization
-  - [ ] Tags context menu with quick search integration
-  - [ ] Editable file description field
+  - [x] Drag-And-Drop tags organization
+  - [x] Info page
+  - [X] Tags context menu with quick search integration
+  - [X] Editable file description field
 
 ## Contributing
 
@@ -234,4 +236,4 @@ Patryk Panasiuk ([@PanPatriko](https://github.com/PanPatriko))
 
 ---
 
-**Last Updated**: May 2026 | **Version**: 2.0.1
+**Last Updated**: December 2026 | **Version**: 2.1.0

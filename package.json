@@ -1,11 +1,12 @@
 {
   "name": "tag-manager-pp",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "TagManagerPP - Tag Management for Files",
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "rehash:fingerprints": "node scripts/rehash-fingerprints.js",
     "build": "npm run webpack && electron-builder",
     "build:win": "npm run webpack && electron-builder --win nsis",
     "build:linux": "npm run webpack && electron-builder --linux AppImage deb",
